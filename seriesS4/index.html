@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HirePath | السيرة الذاتية والمهارات</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="logo">HirePath</a>
+
+        <nav class="nav-links">
+            <a href="../seriesS1/index.html">الرئيسية</a>
+            <a href="../seriesS2/index.html">الوظائف</a>
+            <a href="../seriesS3/INDEX.HTML">طالب</a>
+            <a href="../seriesS4/index.html" class="active">السيرة والتقييمات</a>
+            <a href="../seriesS5/index.html">حسابي</a>
+        </nav>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث عن مهارة أو خبرة..."
+        >
+
+        
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>مهاراتك وخبراتك في مكان واحد</h1>
+                <p>ملف مهني مميز يعكس مهاراتك ويزيد فرصك في سوق العمل.</p>
+            </div>
+
+            <span class="saved-status">✓ تم التحديث بنجاح</span>
+
+        </section>
+
+
+        <!-- Main Layout -->
+        <section class="profile-layout">
+
+            <!-- Left Content -->
+            <div class="left-content">
+
+                <!-- Projects and Experience -->
+                <section class="content-card">
+
+                    <h2>المشاريع والخبرات</h2>
+
+                    <article class="experience-item">
+
+                        <h3>منصة تجارة إلكترونية</h3>
+
+                        <p>
+                            تجربة بناء وتطوير واجهة متجر إلكتروني باستخدام React
+                            وتحسين سهولة التسوق والتحول.
+                        </p>
+
+                        <div class="tags">
+                            <span>React</span>
+                            <span>Firebase</span>
+                        </div>
+
+                    </article>
+
+                    <article class="experience-item">
+
+                        <h3>تدريب تطوير الواجهات - القاهرة</h3>
+
+                        <p>
+                            بناء واجهات تفاعلية وتحسين تجربة المستخدم.
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Education -->
+                <section class="content-card education-card">
+
+                    <h2>التعليم والشهادات</h2>
+
+                    <article class="education-item">
+
+                        <h3>بكالوريوس علوم الحاسب - جامعة القاهرة</h3>
+
+                        <p>
+                            <span class="green-check">✓</span>
+                            شهادة بكالوريوس • تقدير جيد جداً
+                        </p>
+
+                    </article>
+
+                    <article class="education-item">
+
+                        <h3>مبادرة بناء القدرات الرقمية DEBI</h3>
+
+                        <p>
+                            <span class="green-check">✓</span>
+                            شهادة تطوير الويب
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Skills and Ratings -->
+                <section class="content-card evaluation-card">
+
+                    <h2>تقييمات وشارات المهارة</h2>
+
+                    <div class="evaluation-tags">
+
+                        <span class="green-tag">React 92% ✓</span>
+
+                        <span class="green-tag">JavaScript 86% ✓</span>
+
+                        <span class="blue-tag">إتمام تقييم Next.js</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+
+                    <button id="shareBtn" class="share-btn">
+                        مشاركة الملف المهني
+                    </button>
+
+                    <button id="downloadBtn" class="download-btn">
+                        تحميل السيرة PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+
+                <!-- Personal Profile -->
+                <section class="side-card personal-card">
+
+                    <div class="profile-header">
+
+                        <div class="avatar">أ ع</div>
+
+                        <div>
+                            <h2 id="studentName">أحمد علي</h2>
+                            <p>مطور واجهات أمامية مبتدئ</p>
+                        </div>
+
+                    </div>
+
+                    <p class="profile-location">
+                        القاهرة، مصر • طالب علوم الحاسب
+                    </p>
+
+                    <div class="cv-file">
+
+                        <strong>Ahmed_Ali_CV.pdf</strong>
+
+                        <span>PDF • تم التحديث اليوم</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ATS Score -->
+                <section class="side-card ats-card">
+
+                    <h2>88% ATS</h2>
+
+                    <h3>سيرة جاهزة لأنظمة التوظيف</h3>
+
+                    <p>
+                        تنسيق واضح وكلمات مفتاحية مناسبة للتقديم.
+                    </p>
+
+                </section>
+
+
+                <!-- Skills -->
+                <section class="side-card skills-card">
+
+                    <h2>مهاراتك الموثقة</h2>
+
+                    <div class="skills-grid">
+
+                        <span>✓ React</span>
+                        <span>✓ JavaScript</span>
+                        <span>✓ Git</span>
+                        <span>✓ HTML / CSS</span>
+                        <span>✓ Responsive UI</span>
+                        <span>✓ REST APIs</span>
+
+                    </div>
+
+                    <p class="next-skill">
+                        طوّر مهاراتك في Next.js و TypeScript
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <footer class="footer">
+        جميع الحقوق محفوظة © 2026 - HirePath
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

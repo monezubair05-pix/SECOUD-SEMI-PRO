@@ -1,0 +1,599 @@
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #5144df;
+    --primary-light: #f0efff;
+    --background: #f0f6ff;
+    --text: #26334f;
+    --muted: #8995aa;
+    --white: #ffffff;
+    --border: #e7edf5;
+    --green: #35a978;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
+}
+
+
+
+.navbar {
+    min-height: 66px;
+    width: 100%;
+    padding: 0 4%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--primary);
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-links a.active {
+    background: var(--primary-light);
+    padding: 9px 17px;
+    border-radius: 8px;
+}
+
+.company-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 12px;
+}
+
+.company-info strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.company-info span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+
+.dashboard {
+    width: 100%;
+    margin: auto;
+    padding: 20px 2% 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.welcome-text h1 {
+    font-size: 29px;
+    font-weight: bold;
+    color: #202c46;
+}
+
+.welcome-text p {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    color: var(--green);
+    background: #e9faf3;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.primary-btn:hover {
+    background: #4035bd;
+    transform: translateY(-2px);
+}
+
+
+/* Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    min-height: 95px;
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    color: var(--primary);
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.stat-card span {
+    color: var(--green);
+    font-size: 9px;
+}
+
+
+/* Dashboard Grid */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr);
+    gap: 13px;
+    align-items: stretch;
+}
+
+
+/* Panels */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.panel h2,
+.panel-heading h2 {
+    font-size: 17px;
+    color: #26334f;
+    font-weight: 800;
+}
+
+.view-all {
+    color: var(--primary);
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* Candidates Table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    color: #8792a6;
+    font-size: 10px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.candidate-name {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.match {
+    display: inline-block;
+    min-width: 65px;
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 7px;
+    color: var(--green);
+    background: #eafaf3;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.invite-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.invite-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* Meeting Card */
+
+.meeting-card {
+    min-width: 0;
+    background: #4437c9;
+    color: white;
+    border-radius: 14px;
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.meeting-date {
+    align-self: flex-end;
+    background: #f0efff;
+    color: var(--primary);
+    padding: 5px 13px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.meeting-card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.meeting-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.meeting-card p {
+    color: #e0ddff;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.meeting-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: #e0ddff;
+    font-size: 10px;
+}
+
+.meeting-platform {
+    margin-top: 1px;
+}
+
+.meeting-btn {
+    width: 100%;
+    min-height: 38px;
+    margin-top: auto;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.meeting-btn:hover {
+    background: #efedff;
+}
+
+
+/* Hiring Journey */
+
+.journey-panel h2 {
+    margin-bottom: 16px;
+}
+
+.journey-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.journey-item {
+    min-height: 75px;
+    border-radius: 10px;
+    background: #eff6ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.journey-item strong {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.journey-item span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.journey-item.completed {
+    background: #e9faf3;
+}
+
+.journey-item.completed strong {
+    color: var(--green);
+}
+
+
+/* AI Card */
+
+.ai-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ai-label {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 5px 13px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ai-card h2 {
+    font-size: 17px;
+}
+
+.ai-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.ai-card a {
+    margin-top: auto;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ai-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* Toast */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 10;
+    background: #26334f;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* Footer */
+
+.footer {
+    width: 100%;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: auto;
+}
+
+
+/* Responsive */
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .meeting-card {
+        min-height: 260px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .company-info {
+        margin-right: auto;
+    }
+
+    .dashboard {
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-text h1 {
+        font-size: 19px;
+    }
+
+    .welcome-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-height: 90px;
+        padding: 11px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .panel h2,
+    .panel-heading h2 {
+        font-size: 14px;
+    }
+
+    .journey-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}

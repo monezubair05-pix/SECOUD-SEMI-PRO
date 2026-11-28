@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HirePath | حسابي</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="logo">HirePath</a>
+
+        <nav class="nav-links">
+            <a href="../seriesS1/index.html">الرئيسية</a>
+            <a href="../seriesS2/index.html">الوظائف</a>
+            <a href="../seriesS3/INDEX.HTML">طالب</a>
+            <a href="../seriesS4/index.html">السيرة والتقييمات</a>
+            <a href="../seriesS5/index.html" class="active">حسابي</a>
+        </nav>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث عن وظيفة أو مهارة..."
+        >
+
+     
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>حسابك، مهاراتك، ورؤيتك للسوق</h1>
+                <p>تحكم في ملفك المهني وتابع مستواك وفرصك الوظيفية.</p>
+            </div>
+
+            <span class="saved-status">✓ بياناتك محدثة وآمنة</span>
+
+        </section>
+
+
+        <!-- Dashboard Layout -->
+        <section class="account-layout">
+
+            <!-- Right Column: Profile -->
+            <aside class="profile-sidebar">
+
+                <div class="profile-card">
+
+                    <div class="avatar">أ ع</div>
+
+                    <h2 id="studentName">أحمد علي</h2>
+
+                    <p class="student-title">مطور واجهات أمامية مبتدئ</p>
+
+                    <span class="profile-badge">✓ ملفك جاهز للتقديم</span>
+
+
+                    <div class="completion-section">
+
+                        <div class="section-heading">
+                            <h3>اكتمال الملف</h3>
+                            <strong>88%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-detail">
+
+                        <h3>توقعات الراتب الشهري</h3>
+
+                        <div class="detail-value">
+                            15K–20K EGP
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-detail">
+
+                        <h3>الموقع المفضل للعمل</h3>
+
+                        <p>المعادي • القاهرة</p>
+                        <p>العمل الهجين</p>
+
+                    </div>
+
+
+                    <button id="editProfileBtn" class="edit-btn">
+                        تعديل الملف الشخصي
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- Center Column: Recruiters -->
+            <section class="recruiter-column">
+
+                <div class="recruiter-card">
+
+                    <h2>صندوق مسؤولي التوظيف</h2>
+
+                    <div class="message-count">
+                        ✓ رسالتان جديدتان
+                    </div>
+
+
+                    <article class="message-item">
+
+                        <h3>من: الشركات - Paymob</h3>
+
+                        <p>
+                            مقابلتك مؤكدة يوم الخميس الساعة 10 صباحاً.
+                        </p>
+
+                    </article>
+
+
+                    <article class="message-item">
+
+                        <h3>فريق التوظيف - Swvl</h3>
+
+                        <p>
+                            تم استلام طلبك وجارٍ مراجعته من الفريق.
+                        </p>
+
+                    </article>
+
+
+                    <div class="message-note">
+
+                        <h3>ملاحظات هامة</h3>
+
+                        <p>
+                            احرص على تحديث ملفك وإضافة مشاريعك الجديدة.
+                            يمكنك متابعة حالة طلباتك من صفحة طلبات التقديم.
+                        </p>
+
+                    </div>
+
+
+                    <div class="message-compose">
+
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="اكتب رسالتك..."
+                        >
+
+                        <button id="sendBtn">
+                            إرسال
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Left Column: Salary and Skills -->
+            <section class="insights-column">
+
+                <div class="salary-card">
+
+                    <h2>رواتب مطوري الواجهات في مصر</h2>
+
+                    <p class="salary-description">
+                        متوسط الرواتب الشهرية حسب المستوى الوظيفي.
+                    </p>
+
+                    <div class="salary-range">
+                        12K–22K EGP
+                    </div>
+
+
+                    <div class="chart">
+
+                        <div class="chart-column">
+                            <strong>12K</strong>
+                            <div class="bar bar-one"></div>
+                            <span>متدرب</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <strong>15K</strong>
+                            <div class="bar bar-two"></div>
+                            <span>مبتدئ</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <strong>18K</strong>
+                            <div class="bar bar-three"></div>
+                            <span>1-2 سنة</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <strong>22K</strong>
+                            <div class="bar bar-four"></div>
+                            <span>2-3 سنوات</span>
+                        </div>
+
+                    </div>
+
+                    <p class="chart-note">
+                        مؤشرات تقريبية للسوق وليست عرضاً وظيفياً.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-banner">
+
+                    <h2>اعرف قيمة مهاراتك</h2>
+
+                    <p>
+                        توقعاتك 15K–20K EGP تناسب مهاراتك الحالية.
+                        تطوير React و Next.js و Docker قد يساعدك في
+                        الوصول إلى فرص أعلى.
+                    </p>
+
+                    <button id="skillsBtn">
+                        حدد تقييمك المهني واعرف قيمتك أكثر ←
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <footer class="footer">
+        جميع الحقوق محفوظة © 2026 - HirePath
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

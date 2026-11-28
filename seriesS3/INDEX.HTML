@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HirePath | طلبات التقديم</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="logo">HirePath</a>
+
+        <nav class="nav-links">
+            <a href="../seriesS1/index.html">الرئيسية</a>
+            <a href="../seriesS2/index.html">الوظائف</a>
+            <a href="../seriesS3/INDEX.HTML" class="active">طالب</a>
+            <a href="../seriesS4/index.html">السيرة والتقييمات</a>
+            <a href="../seriesS5/index.html">حسابي</a>
+        </nav>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث عن وظيفة أو شركة..."
+        >
+
+        
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>كل طلب، وخطوتك الجاية واضحة</h1>
+
+                <p>تابع تحديثاتك واستعد للخطوة التالية في مسارك المهني.</p>
+            </div>
+
+            <span class="update-status">✓ تم التحديث الآن</span>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div>
+                    <h2>4</h2>
+                    <h3>طلبات نشطة</h3>
+                    <p>بانتظار رد الشركات</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div>
+                    <h2>75<span>%</span></h2>
+                    <h3>معدل الرد</h3>
+                    <p>3 من 4 طلبات تم الرد عليها</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div>
+                    <h2>1</h2>
+                    <h3>مقابلة قادمة</h3>
+                    <p>Paymob - الخميس القادم</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- Main Layout -->
+        <section class="applications-layout">
+
+            <!-- Applications List -->
+            <div class="applications-content">
+
+                <div class="applications-header">
+
+                    <h2>الطلبات الحالية (4)</h2>
+
+                    <div class="filter-tabs">
+
+                        <button class="filter-btn active" data-status="all">
+                            الكل
+                        </button>
+
+                        <button class="filter-btn" data-status="review">
+                            قيد المراجعة
+                        </button>
+
+                        <button class="filter-btn" data-status="interview">
+                            اختيار لإجراء
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="applications-list" id="applicationsList">
+
+                    <!-- Application 1 -->
+                    <article class="application-card"
+                        data-status="interview"
+                        data-search="paymob مطور واجهات أمامية">
+
+                        <div class="application-info">
+
+                            <h3>مطور واجهات أمامية - Paymob</h3>
+
+                            <p>تمت المقابلة يوم الخميس • 1:00 م</p>
+
+                        </div>
+
+                        <span class="status interview-status">
+                            مقابلة مجدولة
+                        </span>
+
+                        <div class="application-actions">
+
+                            <span class="match">94% توافق</span>
+
+                            <button class="view-btn">عرض الطلب ←</button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Application 2 -->
+                    <article class="application-card"
+                        data-status="review"
+                        data-search="swvl مهندس react مطور">
+
+                        <div class="application-info">
+
+                            <h3>مهندس React مطور - Swvl</h3>
+
+                            <p>تم استلام طلبك وجارٍ مراجعته من التوظيف.</p>
+
+                        </div>
+
+                        <span class="status review-status">
+                            اجتياز التقييم
+                        </span>
+
+                        <div class="application-actions">
+
+                            <span class="match">89% ATS</span>
+
+                            <button class="view-btn">عرض الطلب ←</button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Application 3 -->
+                    <article class="application-card"
+                        data-status="review"
+                        data-search="vois مطور برمجيات">
+
+                        <div class="application-info">
+
+                            <h3>مطور برمجيات - VOIS</h3>
+
+                            <p>وصل طلبك إلى مسؤول التوظيف.</p>
+
+                        </div>
+
+                        <span class="status review-status">
+                            قيد المراجعة
+                        </span>
+
+                        <div class="application-actions">
+
+                            <span class="match">84% توافق</span>
+
+                            <button class="view-btn">متابعة الطلب ←</button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Application 4 -->
+                    <article class="application-card"
+                        data-status="review"
+                        data-search="digitech متدرب تطوير الويب">
+
+                        <div class="application-info">
+
+                            <h3>متدرب تطوير الويب - DigiTech</h3>
+
+                            <p>أضف مشروع Docker لتحسين ملفك.</p>
+
+                        </div>
+
+                        <span class="status pending-status">
+                            تقديم مبدئي
+                        </span>
+
+                        <div class="application-actions">
+
+                            <span class="match">82% توافق</span>
+
+                            <button class="view-btn">عرض ملاحظات ←</button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <p class="no-results" id="noResults">
+                    لا توجد طلبات مطابقة.
+                </p>
+
+            </div>
+
+
+            <!-- Sidebar -->
+            <aside class="career-sidebar">
+
+                <h2>طلب أقوى، فرص أكثر</h2>
+
+                <div class="ai-score">
+
+                    <span>88% ATS</span>
+
+                </div>
+
+
+                <div class="tip-section">
+
+                    <h3>استراتيجيتك القادمة</h3>
+
+                    <p>
+                        استخدم نقاط القوة والمشاريع المناسبة لتعزيز ملفك وزيادة فرصك في التوظيف.
+                    </p>
+
+                </div>
+
+
+                <div class="next-step">
+
+                    <h3>الخطوة التالية: Docker</h3>
+
+                    <p>
+                        عزز مشروع React خاصتك وأضف Docker لرفع فرصك في طلبات العمل القادمة.
+                    </p>
+
+                    <button id="learningBtn">
+                        ابدأ مسار Docker
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

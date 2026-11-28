@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePath | إنشاء حساب جديد</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a class="brand" href="#">
+            HirePath<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a  href="#">ابدأ رحلتك</a>
+            <a class="active" href="#">للطلاب والخريجين</a>
+            <a href="#">للشركات</a>
+        </nav>
+
+        <a class="help-link" href="#">تحتاج مساعدة؟</a>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+
+        <section class="register-card">
+
+            <!-- Register Form -->
+            <div class="form-panel">
+
+                <div class="form-heading">
+                    <h1>إنشاء حساب جديد</h1>
+                    <p>اختر نوع الحساب وأكمل بياناتك الأساسية.</p>
+                </div>
+
+                <!-- Account Type -->
+                <div class="account-switch">
+
+                    <button class="account-tab active"
+                        type="button"
+                        data-type="company">
+                        شركة
+                    </button>
+
+                    <button class="account-tab"
+                        type="button"
+                        data-type="student">
+                        طالب أو خريج
+                    </button>
+
+                </div>
+
+                <form id="registerForm" novalidate>
+
+                    <!-- Fields added by JavaScript -->
+                    <div id="formFields" class="form-fields"></div>
+
+                    <!-- Password -->
+                    <div class="password-field field full-width">
+
+                        <label for="password">كلمة المرور</label>
+
+                        <div class="password-wrap">
+
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="••••••••••"
+                                autocomplete="new-password"
+                                required
+                                minlength="8"
+                            >
+
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="إظهار كلمة المرور"
+                            >
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
+                                    <circle cx="12" cy="12" r="2.7"></circle>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <small class="field-hint">
+                            يجب ألا تقل كلمة المرور عن 8 أحرف.
+                        </small>
+
+                    </div>
+
+                    <!-- Terms -->
+                    <label class="terms-row">
+
+                        <input type="checkbox" id="terms" required>
+
+                        <span>
+                            أوافق على
+                            <a href="#">الشروط والأحكام</a>
+                            و
+                            <a href="#">سياسة الخصوصية</a>
+                        </span>
+
+                    </label>
+
+                    <p class="form-message" id="formMessage"></p>
+
+                    <!-- Submit -->
+                    <button class="submit-btn" type="submit">
+
+                        <span id="submitText">إنشاء حساب شركة</span>
+
+                        <span class="arrow">←</span>
+
+                    </button>
+
+                </form>
+
+                <p class="login-prompt">
+                    لديك حساب بالفعل؟
+                    <a href="../singin/index.html">تسجيل الدخول</a>
+                </p>
+
+            </div>
+
+            <!-- Welcome Section -->
+            <aside class="welcome-panel">
+
+                <div class="welcome-intro">
+
+                    <h2>ابدأ مسارك مع HirePath</h2>
+
+                    <p>حساب واحد، بداية مليئة بالفرص.</p>
+
+                </div>
+
+                <div class="info-box">
+
+                    <h3>للطلاب والخريجين</h3>
+
+                    <p>
+                        أنشئ ملفك، أضف جامعتك ومهاراتك،
+                        واكتشف وظائف وتدريب يناسب طموحك.
+                    </p>
+
+                </div>
+
+                <div class="info-box">
+
+                    <h3>للشركات وأصحاب الأعمال</h3>
+
+                    <p>
+                        وثّق شركتك، انشر فرصك، واختر أفضل
+                        المواهب المصرية بمساعدة الذكاء الاصطناعي.
+                    </p>
+
+                </div>
+
+                <div class="review-note">
+
+                    <strong>٢٤–٤٨ ساعة</strong>
+
+                    <span>
+                        متوسط مراجعة وتوثيق حساب الشركة
+                    </span>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-links">
+
+            <a href="#">الخصوصية</a>
+
+            <span>•</span>
+
+            <a href="#">الشروط والأحكام</a>
+
+        </div>
+
+        <p>جميع الحقوق محفوظة — HirePath © ٢٠٢٦</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePath | فرز المرشحين</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="brand">
+            <h3>HirePath</h3>
+        </div>
+
+        <nav class="nav-links">
+            <a href="../seriesC1/index.html">لوحة التحكم</a>
+            <a href="../seriesC2/index.html">الوظائف</a>
+            <a href="../seriesC3/index.html" class="active">فرز المرشحين</a>
+            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
+            <a href="../ProfileC/index.html">ملف الشركة</a>
+        </nav>
+
+        <div class="company-info">
+            <strong id="navCompanyName"></strong>
+            <small>● حساب شركه</small>
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <section class="page-header">
+
+            <div>
+                <h1>من بين الطلبات، اكتشف الأنسب</h1>
+                <p>المرشحين الأكثر توافقًا مع احتياجات شركتك</p>
+            </div>
+
+            <button class="export-btn" id="exportBtn">
+                تصدير القائمة
+            </button>
+
+        </section>
+
+
+        <!-- Summary -->
+        <section class="summary-bar">
+
+            <div>
+                <strong>48</strong> طلبًا تم تحليلها
+                <span>•</span>
+                <strong>16</strong> مرشحًا يتطابق معك بنسبة 90% فأكثر
+            </div>
+
+            <small>معيار منصة HirePath للفرز الذكي</small>
+
+        </section>
+
+
+        <section class="content-layout">
+
+            <!-- Candidates -->
+            <div class="candidates-section">
+
+                <div class="candidates-grid" id="candidatesGrid">
+
+                    <!-- Candidate 1 -->
+                    <article class="candidate-card"
+                        data-name="أحمد علي"
+                        data-match="95"
+                        data-location="القاهرة"
+                        data-skills="React Next.js TypeScript">
+
+                        <div class="candidate-top">
+                            <div>
+                                <h3>أحمد علي</h3>
+                                <p>القاهرة • حديث التخرج</p>
+                            </div>
+
+                            <span class="match-badge">95% تطابق</span>
+                        </div>
+
+                        <div class="skills">
+                            React · Next.js · TypeScript
+                        </div>
+
+                        <div class="ats">
+                            <span>ATS 88%</span>
+                        </div>
+
+                        <p class="candidate-note">
+                            <span>✓</span> تقييم تقني ممتاز – مناسب للوظيفة
+                        </p>
+
+                        <div class="card-actions">
+                            <button class="invite-btn">دعوة للمقابلة</button>
+                            <button class="view-btn">عرض الملف ←</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Candidate 2 -->
+                    <article class="candidate-card"
+                        data-name="سارة محمد"
+                        data-match="92"
+                        data-location="القاهرة"
+                        data-skills="React TypeScript CSS">
+
+                        <div class="candidate-top">
+                            <div>
+                                <h3>سارة محمد</h3>
+                                <p>القاهرة • خريجة • خبرة سنة</p>
+                            </div>
+
+                            <span class="match-badge">92% تطابق</span>
+                        </div>
+
+                        <div class="skills">
+                            React · TypeScript · CSS
+                        </div>
+
+                        <div class="ats">
+                            <span>ATS 91%</span>
+                        </div>
+
+                        <p class="candidate-note">
+                            <span>✓</span> تقييم تقني ممتاز
+                        </p>
+
+                        <div class="card-actions">
+                            <button class="invite-btn">دعوة للمقابلة</button>
+                            <button class="view-btn">عرض الملف ←</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Candidate 3 -->
+                    <article class="candidate-card"
+                        data-name="عمر حسن"
+                        data-match="89"
+                        data-location="الجيزة"
+                        data-skills="React JavaScript Git">
+
+                        <div class="candidate-top">
+                            <div>
+                                <h3>عمر حسن</h3>
+                                <p>الجيزة • حديث التخرج</p>
+                            </div>
+
+                            <span class="match-badge">89% تطابق</span>
+                        </div>
+
+                        <div class="skills">
+                            React · JavaScript · Git
+                        </div>
+
+                        <div class="ats">
+                            <span>ATS 95%</span>
+                        </div>
+
+                        <p class="candidate-note warning">
+                            يحتاج إلى تطوير مهارة Next.js
+                        </p>
+
+                        <div class="card-actions">
+                            <button class="invite-btn">دعوة للمقابلة</button>
+                            <button class="view-btn">عرض الملف ←</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Candidate 4 -->
+                    <article class="candidate-card"
+                        data-name="مريم خالد"
+                        data-match="85"
+                        data-location="الإسكندرية"
+                        data-skills="React Figma HTML">
+
+                        <div class="candidate-top">
+                            <div>
+                                <h3>مريم خالد</h3>
+                                <p>الإسكندرية • حديثة التخرج</p>
+                            </div>
+
+                            <span class="match-badge">85% تطابق</span>
+                        </div>
+
+                        <div class="skills">
+                            React · Figma · HTML
+                        </div>
+
+                        <div class="ats">
+                            <span>ATS 86%</span>
+                        </div>
+
+                        <p class="candidate-note">
+                            <span>✓</span> تقييم تقني ممتاز
+                        </p>
+
+                        <div class="card-actions">
+                            <button class="invite-btn">دعوة للمقابلة</button>
+                            <button class="view-btn">عرض الملف ←</button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="empty-message" id="emptyMessage">
+                    لا يوجد مرشحون يطابقون معايير البحث.
+                </p>
+
+            </div>
+
+
+            <!-- Filters -->
+            <aside class="filter-sidebar">
+
+                <h3>الفلاتر</h3>
+                <button class="reset-btn" id="resetBtn">إعادة ضبط</button>
+
+                <div class="filter-group">
+
+                    <label for="matchRange">نسبة التطابق</label>
+
+                    <div class="range-values">
+                        <span id="rangeValue">70%</span>
+                        <span>100%</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="matchRange"
+                        min="70"
+                        max="100"
+                        value="70"
+                    >
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="locationFilter">الموقع</label>
+
+                    <select id="locationFilter">
+                        <option value="all">كل المواقع</option>
+                        <option value="القاهرة">القاهرة</option>
+                        <option value="الجيزة">الجيزة</option>
+                        <option value="الإسكندرية">الإسكندرية</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label>المهارات الأساسية</label>
+
+                    <label class="check-option">
+                        <input type="checkbox" value="React" class="skill-filter">
+                        React
+                    </label>
+
+                    <label class="check-option">
+                        <input type="checkbox" value="Next.js" class="skill-filter">
+                        Next.js
+                    </label>
+
+                    <label class="check-option">
+                        <input type="checkbox" value="TypeScript" class="skill-filter">
+                        TypeScript
+                    </label>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label class="check-option">
+                        <input type="checkbox" id="freshOnly">
+                        خريجون حديثًا فقط
+                    </label>
+
+                </div>
+
+
+                <button class="apply-btn" id="applyBtn">
+                    تطبيق الفلاتر
+                </button>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

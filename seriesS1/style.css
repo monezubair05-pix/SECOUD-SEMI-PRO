@@ -1,0 +1,563 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f1f4ff;
+    color: #1c2944;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #f1f4ff;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Navbar */
+
+.navbar {
+    min-height: 68px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    gap: 22px;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #4938c1;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #27b99b;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 11px;
+    color: #7c8494;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    padding: 9px 13px;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    background: #f0efff;
+    color: #4938c1;
+    font-weight: 700;
+}
+
+.navbar input {
+    width: 220px;
+    height: 36px;
+    border: none;
+    outline: none;
+    background: #f0f4fc;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 10px;
+    min-width: 150px;
+}
+
+.navbar input:focus {
+    border: 1px solid #4938c1;
+}
+
+.profile {
+    font-size: 11px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* Dashboard */
+
+.dashboard {
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    padding: 30px 2%;
+}
+
+
+
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.dashboard-heading h1 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.dashboard-heading p {
+    font-size: 11px;
+    color: #8790a1;
+    margin-top: 4px;
+}
+
+.profile-status {
+    background: #e7f9f1;
+    color: #268a68;
+    padding: 8px 17px;
+    border-radius: 8px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* Main Grid */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 2.5fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+/* Skills Card */
+
+.skills-card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px 20px;
+    min-width: 0;
+}
+
+.skills-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.percentage {
+    text-align: left;
+    font-size: 38px;
+    font-weight: 800;
+    color: #4938c1;
+    margin: 17px 0;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #ececff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 78%;
+    height: 100%;
+    background: #4938c1;
+    border-radius: 10px;
+    transition: width .5s ease;
+}
+
+.remaining {
+    font-size: 10px;
+    color: #8790a1;
+    text-align: center;
+    margin: 14px 0 25px;
+}
+
+
+/* Skills Items */
+
+.skill-item {
+    position: relative;
+    background: #f0f4fc;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    min-height: 68px;
+}
+
+.skill-item h4 {
+    font-size: 11px;
+}
+
+.skill-item p {
+    font-size: 9px;
+    color: #8790a1;
+    margin-top: 6px;
+}
+
+.skill-percent {
+    position: absolute;
+    left: 13px;
+    top: 15px;
+    font-size: 9px;
+    color: #4938c1;
+    font-weight: 700;
+}
+
+
+/* Right Content */
+
+.main-content {
+    min-width: 0;
+}
+
+
+/* Welcome Banner */
+
+.welcome-banner {
+    background: #4938c5;
+    color: white;
+    padding: 22px 25px;
+    border-radius: 14px;
+    min-height: 165px;
+    text-align: right;
+}
+
+.ai-label {
+    display: inline-block;
+    background: white;
+    color: #4938c1;
+    border-radius: 7px;
+    padding: 5px 17px;
+    font-size: 9px;
+    margin-bottom: 10px;
+}
+
+.welcome-banner h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.welcome-banner p {
+    font-size: 11px;
+    color: #dedbff;
+}
+
+.welcome-banner button {
+    display: block;
+    margin: 14px 0 0 auto;
+    padding: 9px 23px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #4938c1;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.welcome-banner button:hover {
+    background: #eeecff;
+}
+
+
+/* Jobs */
+
+.jobs-section {
+    margin-top: 22px;
+}
+
+.jobs-section h2 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.job-card {
+    background: white;
+    border-radius: 14px;
+    padding: 19px;
+    min-width: 0;
+    border: 1px solid #edf0f6;
+    transition: 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(45, 54, 100, 0.07);
+}
+
+.job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.company-name {
+    color: #4938c1;
+    font-size: 14px;
+}
+
+.match {
+    background: #e6f9f2;
+    color: #278a68;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.job-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.job-location {
+    color: #8790a1;
+    font-size: 10px;
+    margin-bottom: 14px;
+}
+
+.salary {
+    font-size: 11px;
+    display: block;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+}
+
+.tags span {
+    background: #f0efff;
+    color: #4938c1;
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 9px;
+}
+
+.job-link {
+    display: block;
+    color: #4938c1;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.no-results {
+    display: none;
+    color: #8790a1;
+    font-size: 12px;
+    text-align: center;
+    margin: 20px;
+}
+
+
+/* Learning Banner */
+
+.learning-banner {
+    margin-top: 20px;
+    padding: 20px 23px;
+    background: white;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #edf0f6;
+}
+
+.learning-banner h3 {
+    font-size: 16px;
+}
+
+.learning-banner p {
+    font-size: 10px;
+    color: #8790a1;
+    margin-top: 6px;
+}
+
+.learning-banner button {
+    min-width: 175px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #4938c1;
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.learning-banner button:hover {
+    background: #382ba8;
+}
+
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 4%;
+    font-size: 9px;
+    color: #8790a1;
+    background: white;
+    border-top: 1px solid #e9edf5;
+}
+
+
+/* Laptop */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 2%;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .nav-links a {
+        padding: 8px;
+    }
+
+    .navbar input {
+        width: 170px;
+    }
+
+    .dashboard {
+        padding: 25px 2%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+        gap: 14px;
+    }
+
+}
+
+
+/* Tablet */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 13px 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .navbar input {
+        flex: 1;
+    }
+
+    .dashboard {
+        padding: 20px 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-card {
+        order: 2;
+    }
+
+    .main-content {
+        order: 1;
+    }
+
+}
+
+
+/* Small Screens */
+
+@media (max-width: 550px) {
+
+    .dashboard {
+        padding: 18px 12px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 20px;
+    }
+
+    .welcome-banner {
+        padding: 18px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 18px;
+    }
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .learning-banner button {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}

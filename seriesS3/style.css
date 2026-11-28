@@ -1,0 +1,553 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f1f4ff;
+    color: #1c2944;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* Navbar */
+
+.navbar {
+ min-height: 68px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    gap: 22px;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #4938c1;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #27b99b;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 10px;
+    color: #7c8494;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    background: #f0efff;
+    color: #4938c1;
+    font-weight: 700;
+}
+
+.navbar input {
+    width: 185px;
+    height: 33px;
+    border: none;
+    outline: none;
+    background: #f0f4fc;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 9px;
+}
+
+.profile {
+    font-size: 10px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* Main Container */
+
+.main-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px 2%;
+}
+
+
+/* Page Heading */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.page-heading h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.page-heading p {
+    font-size: 10px;
+    color: #8790a1;
+    margin-top: 4px;
+}
+
+.update-status {
+    background: #e7f9f1;
+    color: #268a68;
+    padding: 7px 15px;
+    border-radius: 7px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+
+/* Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 13px;
+    min-height: 83px;
+    padding: 12px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: 1px solid #edf0f6;
+}
+
+.stat-card h2 {
+    color: #4938c1;
+    font-size: 23px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.stat-card h2 span {
+    font-size: 14px;
+}
+
+.stat-card h3 {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.stat-card p {
+    font-size: 8px;
+    color: #8790a1;
+    margin-top: 3px;
+}
+
+
+/* Applications Layout */
+
+.applications-layout {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.applications-content,
+.career-sidebar {
+    direction: rtl;
+    min-width: 0;
+}
+
+
+/* Applications Content */
+
+.applications-content {
+    background: white;
+    border-radius: 13px;
+    padding: 15px;
+    border: 1px solid #edf0f6;
+}
+
+.applications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.applications-header h2 {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: none;
+    background: #f0f4fc;
+    color: #7c8494;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #e9e8ff;
+    color: #4938c1;
+    font-weight: 700;
+}
+
+
+/* Application Cards */
+
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.application-card {
+    background: #f0f6ff;
+    border-radius: 10px;
+    min-height: 66px;
+    padding: 11px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 13px;
+    transition: 0.2s;
+}
+
+.application-card:hover {
+    background: #eaf1ff;
+}
+
+.application-info {
+    min-width: 0;
+}
+
+.application-info h3 {
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.application-info p {
+    font-size: 8px;
+    color: #8790a1;
+    line-height: 1.7;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.interview-status {
+    background: #e4f9f0;
+    color: #268a68;
+}
+
+.review-status {
+    background: #e9e8ff;
+    color: #4938c1;
+}
+
+.pending-status {
+    background: #fff2e6;
+    color: #bb7134;
+}
+
+.application-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.match {
+    color: #4938c1;
+    font-size: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.view-btn {
+    border: none;
+    background: transparent;
+    color: #4938c1;
+    font-size: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.view-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* No Results */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    font-size: 11px;
+    color: #8790a1;
+}
+
+
+/* Sidebar */
+
+.career-sidebar {
+    background: white;
+    border: 1px solid #edf0f6;
+    border-radius: 13px;
+    padding: 17px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.career-sidebar h2 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.ai-score {
+    background: #e6f9f2;
+    color: #268a68;
+    padding: 8px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.tip-section {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #edf0f6;
+}
+
+.tip-section h3,
+.next-step h3 {
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.tip-section p,
+.next-step p {
+    color: #8790a1;
+    font-size: 9px;
+    line-height: 1.9;
+}
+
+.next-step {
+    padding-top: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.next-step button {
+    width: 100%;
+    margin-top: auto;
+    padding: 9px;
+    border: none;
+    border-radius: 7px;
+    background: #4938c5;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.next-step button:hover {
+    background: #382ba8;
+}
+
+
+/* Toast */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #24243a;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 11px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* Laptop */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 2%;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .nav-links a {
+        padding: 8px;
+    }
+
+    .navbar input {
+        width: 145px;
+    }
+
+    .main-container {
+        width: 96%;
+    }
+
+    .applications-layout {
+        grid-template-columns: minmax(0, 1fr) 220px;
+    }
+
+    .application-card {
+        gap: 8px;
+        padding: 10px;
+    }
+
+}
+
+
+/* Tablet */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .navbar input {
+        flex: 1;
+    }
+
+    .main-container {
+        width: 94%;
+        padding-top: 20px;
+    }
+
+    .applications-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .career-sidebar {
+        order: -1;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .applications-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .application-card {
+        grid-template-columns: 1fr auto;
+    }
+
+    .application-info {
+        grid-column: 1 / -1;
+    }
+
+    .application-actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        grid-column: 1 / -1;
+    }
+
+}

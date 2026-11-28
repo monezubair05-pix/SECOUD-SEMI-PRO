@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePath | لوحة تحكم الشركة</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="brand">HirePath</a>
+
+        <nav class="nav-links">
+            <a href="../seriesC1/index.html" class="active">لوحة التحكم</a>
+            <a href="../seriesC2/index.html">الوظائف</a>
+            <a href="../seriesC3/index.html">فرز المرشحين</a>
+            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
+            <a href="../ProfileC/index.html">ملف الشركة</a>
+        </nav>
+
+        <div class="company-info">
+            <strong id="navCompanyName"></strong>
+            <span>حساب الشركة</span>
+        </div>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="dashboard">
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+                <h1>صباح الخير، فريق <span id="welcomeCompany">DigiTech</span></h1>
+                <p>إليك ملخص نشاط شركتك وأهم التحديثات لهذا اليوم.</p>
+            </div>
+
+            <div class="welcome-actions">
+                <span class="status">● شركة موثقة</span>
+                <button class="primary-btn" id="postJobBtn">+ نشر وظيفة</button>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <p>وظائف نشطة</p>
+                <strong>8</strong>
+                <span>+2 خلال هذا الشهر</span>
+            </article>
+
+            <article class="stat-card">
+                <p>طلبات توظيف</p>
+                <strong>124</strong>
+                <span>18% عن الشهر الماضي</span>
+            </article>
+
+            <article class="stat-card">
+                <p>مرشح ينطبق +90%</p>
+                <strong>32</strong>
+                <span>مرشحون مناسبون للغاية</span>
+            </article>
+
+            <article class="stat-card">
+                <p>مقابلات هذا الأسبوع</p>
+                <strong>6</strong>
+                <span>مقابلات اليوم</span>
+            </article>
+
+        </section>
+
+
+        <!-- Main Dashboard Grid -->
+        <section class="dashboard-grid">
+
+            <!-- Candidates -->
+            <article class="panel candidates-panel">
+
+                <div class="panel-heading">
+                    <h2>أفضل المرشحين لوظائفك</h2>
+                    <a href="#" class="view-all">عرض الكل ←</a>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>المرشح</th>
+                                <th>المهارات</th>
+                                <th>التطابق</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td class="candidate-name">أحمد علي</td>
+                                <td>React · Next.js</td>
+                                <td><span class="match">95%</span></td>
+                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
+                            </tr>
+
+                            <tr>
+                                <td class="candidate-name">سارة محمد</td>
+                                <td>Figma · UI/UX</td>
+                                <td><span class="match">92%</span></td>
+                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
+                            </tr>
+
+                            <tr>
+                                <td class="candidate-name">عمر حسن</td>
+                                <td>Python · SQL</td>
+                                <td><span class="match">90%</span></td>
+                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <!-- Meeting -->
+            <article class="meeting-card">
+
+                <span class="meeting-date">اليوم • 18 نوفمبر</span>
+
+                <h2>موعدك القادم مع المواهب</h2>
+
+                <h3>أحمد علي</h3>
+
+                <p>مطور واجهات أمامية • تطابق 95%</p>
+
+                <div class="meeting-details">
+                    <span>02:00 م — 02:30 م</span>
+                    <span> | </span>
+                    <span>التوقيت GMT +3</span>
+                </div>
+
+                <p class="meeting-platform">مقابلة تقنية مع فريق التوظيف • Google Meet</p>
+
+                <button class="meeting-btn" id="meetingBtn">
+                    الانضمام إلى Meet
+                </button>
+
+            </article>
+
+
+            <!-- Hiring Journey -->
+            <article class="panel journey-panel">
+
+                <h2>رحلة التوظيف هذا الشهر</h2>
+
+                <div class="journey-stats">
+
+                    <div class="journey-item">
+                        <strong>124</strong>
+                        <span>متقدم</span>
+                    </div>
+
+                    <div class="journey-item">
+                        <strong>58</strong>
+                        <span>تحت المراجعة</span>
+                    </div>
+
+                    <div class="journey-item">
+                        <strong>12</strong>
+                        <span>مقابلة</span>
+                    </div>
+
+                    <div class="journey-item completed">
+                        <strong>4</strong>
+                        <span>تم التعيين</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- AI Suggestion -->
+            <article class="panel ai-card">
+
+                <span class="ai-label">رؤية ذكية</span>
+
+                <h2>قلل وقت الفرز بنسبة 40%</h2>
+
+                <p>
+                    لديك 12 مرشحًا مناسبًا لوظائفك الحالية،
+                    ابدأ بمراجعة ملفاتهم للوصول إلى أصحاب المهارات المتميزة.
+                </p>
+
+                <a href="#" id="aiLink">فتح الفرز بالذكاء الاصطناعي ←</a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast Message -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>جميع الحقوق محفوظة — HirePath © 2026</p>
+        <span>معًا نحو فرص أفضل</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePath | المقابلات</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="brand">
+            <h2>HirePath</h2>
+        </div>
+
+        <nav class="nav-links">
+            <a href="../seriesC1/index.html">لوحة التحكم</a>
+            <a href="../seriesC2/index.html">الوظائف</a>
+            <a href="../seriesC3/index.html">فرز المرشحين</a>
+            <a href="../interviewC4/INDEX.HTML" class="active">المقابلات</a>
+            <a href="../ProfileC/index.html">ملف الشركة</a>
+        </nav>
+
+        <div class="company-info">
+            <strong id="navCompanyName"></strong>
+            <small>● حساب الشركه </small>
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Page Header -->
+        <section class="page-header">
+
+            <div>
+                <h1>مقابلات منظمة، قرارات أوضح.</h1>
+                <p>تابع المواعيد وجدول المقابلات بسهولة من مكان واحد.</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="schedule-btn" id="scheduleBtn">
+                    جدولة التقويم
+                </button>
+
+                <button class="add-btn" id="addMeetingBtn">
+                    + جدولة مقابلة
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Main Layout -->
+        <section class="interviews-layout">
+
+            <!-- Calendar Section -->
+            <div class="main-content">
+
+                <section class="calendar-card">
+
+                    <div class="calendar-header">
+
+                        <div>
+                            <h2 id="weekTitle">15 – 19 نوفمبر 2026</h2>
+                            <p>توقيت القاهرة GMT+3</p>
+                        </div>
+
+                        <span class="connected-badge">
+                            ✓ متصل بـ Google
+                        </span>
+
+                    </div>
+
+
+                    <!-- Calendar -->
+                    <div class="calendar-wrapper">
+
+                        <div class="calendar-grid">
+
+                            <!-- Time Column -->
+                            <div class="time-column">
+                                <div class="calendar-heading"></div>
+                                <span>09:00 ص</span>
+                                <span>10:00 ص</span>
+                                <span>11:00 ص</span>
+                                <span>12:00 م</span>
+                                <span>01:00 م</span>
+                                <span>02:00 م</span>
+                            </div>
+
+
+                            <!-- Day 15 -->
+                            <div class="day-column">
+
+                                <div class="day-heading">
+                                    <strong>15</strong>
+                                    <small>الأحد</small>
+                                </div>
+
+                                <div class="day-events">
+                                    <div class="event event-purple event-one">
+                                        <strong>عمر حسن</strong>
+                                        <small>Meet • 12:00 م</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Day 16 -->
+                            <div class="day-column">
+
+                                <div class="day-heading">
+                                    <strong>16</strong>
+                                    <small>الإثنين</small>
+                                </div>
+
+                                <div class="day-events">
+                                    <div class="event event-green event-two">
+                                        <strong>سارة محمد</strong>
+                                        <small>Meet • 10:00 ص</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Day 17 -->
+                            <div class="day-column">
+
+                                <div class="day-heading">
+                                    <strong>17</strong>
+                                    <small>الثلاثاء</small>
+                                </div>
+
+                                <div class="day-events"></div>
+
+                            </div>
+
+
+                            <!-- Day 18 -->
+                            <div class="day-column selected-day">
+
+                                <div class="day-heading">
+                                    <strong>18</strong>
+                                    <small>الأربعاء</small>
+                                </div>
+
+                                <div class="day-events">
+                                    <div class="event event-purple event-three">
+                                        <strong>أحمد علي</strong>
+                                        <small>Meet • 02:00 م</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Day 19 -->
+                            <div class="day-column">
+
+                                <div class="day-heading">
+                                    <strong>19</strong>
+                                    <small>الخميس</small>
+                                </div>
+
+                                <div class="day-events"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Upcoming Interview -->
+                <section class="upcoming-card">
+
+                    <div class="upcoming-info">
+
+                        <span class="upcoming-badge">المقابلة التالية</span>
+
+                        <h2>أحمد علي – مطور واجهات أمامية</h2>
+
+                        <p>
+                            الأربعاء 18 نوفمبر • 02:00 م – 02:30 م
+                        </p>
+
+                        <small>
+                            React • JavaScript • TypeScript
+                        </small>
+
+                    </div>
+
+                    <div class="upcoming-actions">
+
+                        <span class="match-badge">95% تطابق</span>
+
+                        <button class="join-btn" id="joinMeetingBtn">
+                            الانضمام إلى Meet
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Questions Sidebar -->
+            <aside class="questions-card">
+
+                <div class="questions-heading">
+
+                    <span class="ai-badge">مساعد المقابلات</span>
+
+                    <h2>5 أسئلة أكثر صلة بالوظيفة</h2>
+
+                    <p>
+                        مجموعة أسئلة تساعدك على تقييم مهارات المرشح
+                        وتحديد مستوى توافقه مع الوظيفة.
+                    </p>
+
+                </div>
+
+
+                <div class="questions-list">
+
+                    <button class="question-item">
+                        <span>1.</span>
+                        كيف يمكنك حل مشكلة في تطبيق React كبير؟
+                    </button>
+
+                    <button class="question-item">
+                        <span>2.</span>
+                        ما مدى خبرتك في التعامل مع Next.js؟
+                    </button>
+
+                    <button class="question-item">
+                        <span>3.</span>
+                        كيف تختبر أداء واجهة برمجية؟
+                    </button>
+
+                    <button class="question-item">
+                        <span>4.</span>
+                        اشرح طريقة تعاملك مع API في React.
+                    </button>
+
+                    <button class="question-item special-question">
+                        <span>5.</span>
+                        كيف يمكنك تحسين تجربة المستخدم؟
+                    </button>
+
+                </div>
+
+
+                <button class="generate-btn" id="generateBtn">
+                    إعادة توليد 5 أسئلة
+                </button>
+
+                <p class="questions-footer">
+                    الأسئلة مقترحة بالذكاء الاصطناعي
+                </p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

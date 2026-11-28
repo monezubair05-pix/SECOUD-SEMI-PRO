@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HirePath | استعادة كلمة المرور</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            HirePath<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#">ابدأ رحلتك</a>
+            <a href="#">للطالب والخريجين</a>
+            <a href="#">للشركات</a>
+        </nav>
+
+        <a href="#" class="help-link">تحتاج مساعدة؟</a>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <section class="page-heading">
+
+            <h1>استعادة كلمة المرور</h1>
+
+            <p>ثلاث خطوات آمنة للعودة إلى فرصك. اتبع التسلسل من اليمين إلى اليسار.
+            </p>
+
+            <div class="steps">
+
+                <span class="active-step">١ البريد الإلكتروني</span>
+
+                <span class="step-line"></span>
+
+                <span class="active-step">٢ رمز التحقق</span>
+
+                <span class="step-line"></span>
+
+                <span class="active-step">٣ كلمة مرور جديدة</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reset Cards -->
+        <section class="reset-cards">
+
+
+            <!-- Step 1: Email -->
+            <div class="reset-card" style="gap: 30px;">
+
+                <span class="step-number">١</span>
+
+                <div class="card-heading">
+
+                    <h2>أدخل بريدك الإلكتروني</h2>
+
+                    <p>سنرسل رمز التحقق إلى بريدك المسجل.</p>
+
+                </div>
+
+                <form id="emailForm">
+
+                    <div class="form-group">
+
+                        <label for="email">البريد الإلكتروني</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="ahmed.ali@example.com"
+                            required
+                        >
+
+                    </div>
+
+                    <p class="card-description">
+                        سنتحقق من بريدك الإلكتروني ثم نرسل لك رمزًا
+                        لتأكيد هويتك واستعادة الوصول لحسابك.
+                    </p>
+
+                    <p class="message" id="emailMessage"></p>
+
+                    <button type="submit" class="main-btn">
+                        إرسال رمز التحقق
+                        <span>←</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Step 2: OTP -->
+            <div class="reset-card">
+
+                <span class="step-number">٢</span>
+
+                <div class="card-heading">
+
+                    <h2>أكد هويتك</h2>
+
+                    <p>أدخل الرمز المرسل إلى بريدك الإلكتروني.</p>
+
+                </div>
+
+                <form id="otpForm">
+
+                    <p class="sent-email" id="sentEmail">
+                        name@example.com
+                    </p>
+
+                    <div class="otp-inputs" dir="ltr">
+
+                        <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="الرقم الأول">
+
+                        <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="الرقم الثاني">
+
+                        <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="الرقم الثالث">
+
+                        <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="الرقم الرابع">
+
+                    </div>
+
+                    <p class="card-description otp-description">
+                        لم يصلك الرمز؟ يمكنك إعادة إرساله بعد
+                        <span id="timer">30</span> ثانية.
+                    </p>
+
+                    <button type="button" id="resendBtn" class="resend-btn" disabled>
+                        إعادة إرسال الرمز
+                    </button>
+
+                    <p class="message" id="otpMessage"></p>
+
+                    <button type="submit" class="main-btn">
+                        تأكيد رمز التحقق
+                        <span>←</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Step 3: New Password -->
+            <div class="reset-card">
+
+                <span class="step-number">٣</span>
+
+                <div class="card-heading">
+
+                    <h2>كلمة مرور جديدة</h2>
+
+                    <p>اختر كلمة مرور آمنة لاستخدامها من الآن.</p>
+
+                </div>
+
+                <form id="passwordForm">
+
+                    <div class="form-group">
+
+                        <label for="newPassword">كلمة المرور الجديدة</label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            placeholder="••••••••••"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">تأكيد كلمة المرور</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="••••••••••"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <p class="message" id="passwordMessage"></p>
+
+                    <button type="submit" class="main-btn">
+                        حفظ كلمة المرور
+                        <span>←</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Security Note -->
+        <div class="security-note">
+
+            <span class="security-icon">✓</span>
+
+            بياناتك مشفرة وآمنة. لا تشارك رمز التحقق أو كلمة المرور مع أي شخص.
+
+        </div>
+
+
+        <a href="../singin/index.html" class="back-login">
+            العودة إلى تسجيل الدخول
+        </a>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-links">
+
+            <a href="#">الشروط والأحكام</a>
+
+            <span>•</span>
+
+            <a href="#">الخصوصية</a>
+
+        </div>
+
+        <p>جميع الحقوق محفوظة — HirePath © ٢٠٢٦</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

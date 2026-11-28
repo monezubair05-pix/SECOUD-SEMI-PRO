@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HirePath | وظائف الشركة</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="#" class="brand">HirePath</a>
+
+        <nav class="nav-links">
+            <a href="../seriesC1/index.html">لوحة التحكم</a>
+            <a href="../seriesC2/index.html" class="active">الوظائف</a>
+            <a href="../seriesC3/index.html">فرز المرشحين</a>
+            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
+            <a href="../ProfileC/index.html">ملف الشركة</a>
+        </nav>
+
+        <div class="company-info">
+            <strong id="navCompanyName"></strong>
+            <span>حساب الشركة</span>
+        </div>
+
+    </header>
+
+
+    
+    <main class="dashboard">
+
+        
+        <section class="page-heading">
+
+            <div>
+                <h1>كل فرص فريقك، تحت السيطرة</h1>
+                <p>تابع أداء الوظائف وطلبات المتقدمين وأدر فرص التوظيف بسهولة.</p>
+            </div>
+
+            <button class="primary-btn" id="addJobBtn">
+                + نشر وظيفة
+            </button>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>وظائف نشطة</span>
+                <strong>8</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>إجمالي المتقدمين</span>
+                <strong>124</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>نطاق رواتب +90%</span>
+                <strong>32</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>متوسط زمن الفرز</span>
+                <strong>4.2 أيام</strong>
+            </article>
+
+        </section>
+
+
+        <!-- Filters -->
+        <section class="filter-bar">
+
+            <div class="filter-info">
+                <span class="filter-count">8 نشطة</span>
+                <span>12 صفحة</span>
+                <span>3 مجموعات</span>
+            </div>
+
+            <div class="filter-actions">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="بحث عن وظيفة أو تخصص..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">كل الوظائف</option>
+                    <option value="active">نشطة</option>
+                    <option value="paused">متوقفة</option>
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Jobs -->
+        <section class="jobs-grid" id="jobsGrid">
+
+            <!-- Job 1 -->
+            <article class="job-card" data-status="active">
+
+                <div class="job-top">
+                    <span class="job-status">نشطة</span>
+                </div>
+
+                <div class="job-info">
+                    <h2>مطور واجهات أمامية</h2>
+                    <p>المنطقة: القاهرة، مصر</p>
+                </div>
+
+                <div class="job-salary">12K – 22K EGP</div>
+
+                <p class="job-skills">React · Next.js</p>
+
+                <div class="job-divider"></div>
+
+                <div class="job-numbers">
+
+                    <div class="number-box">
+                        <strong>48</strong>
+                        <span>متقدم</span>
+                    </div>
+
+                    <div class="number-box suitable">
+                        <strong>16</strong>
+                        <span>تطابق +90%</span>
+                    </div>
+
+                </div>
+
+                <div class="job-actions">
+                    <button class="view-btn">عرض المتقدمين</button>
+                    <button class="edit-btn">تعديل ...</button>
+                </div>
+
+            </article>
+
+
+            <!-- Job 2 -->
+            <article class="job-card" data-status="active">
+
+                <div class="job-top">
+                    <span class="job-status">نشطة</span>
+                </div>
+
+                <div class="job-info">
+                    <h2>محلل بيانات</h2>
+                    <p>المعادي، القاهرة • من المنزل</p>
+                </div>
+
+                <div class="job-salary">14K – 20K EGP</div>
+
+                <p class="job-skills">Python · SQL</p>
+
+                <div class="job-divider"></div>
+
+                <div class="job-numbers">
+
+                    <div class="number-box">
+                        <strong>42</strong>
+                        <span>متقدم</span>
+                    </div>
+
+                    <div class="number-box suitable">
+                        <strong>10</strong>
+                        <span>تطابق +90%</span>
+                    </div>
+
+                </div>
+
+                <div class="job-actions">
+                    <button class="view-btn">عرض المتقدمين</button>
+                    <button class="edit-btn">تعديل ...</button>
+                </div>
+
+            </article>
+
+
+            <!-- Job 3 -->
+            <article class="job-card" data-status="active">
+
+                <div class="job-top">
+                    <span class="job-status">نشطة</span>
+                </div>
+
+                <div class="job-info">
+                    <h2>مصمم تجربة المستخدم</h2>
+                    <p>القاهرة • من المنزل</p>
+                </div>
+
+                <div class="job-salary">12K – 18K EGP</div>
+
+                <p class="job-skills">Figma · UI/UX</p>
+
+                <div class="job-divider"></div>
+
+                <div class="job-numbers">
+
+                    <div class="number-box">
+                        <strong>34</strong>
+                        <span>متقدم</span>
+                    </div>
+
+                    <div class="number-box suitable">
+                        <strong>6</strong>
+                        <span>تطابق +90%</span>
+                    </div>
+
+                </div>
+
+                <div class="job-actions">
+                    <button class="view-btn">عرض المتقدمين</button>
+                    <button class="edit-btn">تعديل ...</button>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Update Notice -->
+        <section class="update-notice">
+
+            <div>
+                <strong>آخر تحديث منذ دقيقتين</strong>
+                <p>
+                    إعلاناتك الآن تظهر للباحثين عن عمل، ويمكنك متابعة الأداء
+                    وإدارة طلبات التوظيف بسهولة.
+                </p>
+            </div>
+
+            <a href="#">إدارة الصلاحيات ←</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>جميع الحقوق محفوظة — HirePath © 2026</p>
+        <span>معًا نحو فرص أفضل</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

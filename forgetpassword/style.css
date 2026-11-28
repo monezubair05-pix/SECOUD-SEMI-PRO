@@ -1,0 +1,548 @@
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #5144df;
+    --primary-dark: #4035bd;
+    --text: #26334f;
+    --muted: #8993a7;
+    --background: #f0f6ff;
+    --input-bg: #f0f6ff;
+    --border: #e5eaf3;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Navbar */
+
+.navbar {
+    width: 100%;
+    min-height: 42px;
+    background: var(--white);
+    border: 1px solid #e4e8f0;
+    border-top: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 0 4%;
+}
+
+.brand {
+    color: var(--primary);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #35a978;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.nav-links a,
+.help-link {
+    color: #7d879b;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.help-link {
+    padding: 6px 12px;
+    border: 1px solid #e8ebf3;
+    border-radius: 9px;
+    color: var(--primary);
+}
+
+
+/* Main Content */
+
+.main-content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+   
+}
+
+
+/* Heading */
+
+.page-heading {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.page-heading h1 {
+    color: #202c46;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.page-heading > p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* Steps */
+
+.steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+    color: #929caf;
+    font-size: 9px;
+}
+
+.active-step {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.step-line {
+    width: 13px;
+    height: 1px;
+    background: #d9deeb;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* Cards Layout */
+
+.reset-cards {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+
+/* Individual Card */
+
+.reset-card {
+    position: relative;
+    min-width: 0;
+    min-height: 1000px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 34px 18px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* Number Badge */
+
+.step-number {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    background: #f0f2ff;
+    color: var(--primary);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* Card Heading */
+
+.card-heading {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+}
+
+.card-heading h2 {
+    color: #293651;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.card-heading p {
+    color: #929bad;
+    font-size: 9px;
+}
+
+
+/* Forms */
+
+.reset-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    color: #4c5870;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #e5ebf5;
+    border-radius: 8px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 10px;
+    padding: 0 10px;
+    transition: .2s ease;
+}
+
+.form-group input:focus {
+    border-color: #8d84f0;
+    background: var(--white);
+    box-shadow: 0 0 0 3px #5144df12;
+}
+
+.form-group input::placeholder {
+    color: #929caf;
+}
+
+
+/* Description */
+
+.card-description {
+    color: #929bad;
+    font-size: 9px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* OTP */
+
+.sent-email {
+    color: var(--primary);
+    font-size: 9px;
+    text-align: center;
+    direction: ltr;
+}
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.otp-input {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e5ebf5;
+    border-radius: 7px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+}
+
+.otp-input:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 2px #5144df18;
+}
+
+.otp-description {
+    margin-top: 1px;
+}
+
+#timer {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.resend-btn {
+    width: fit-content;
+    align-self: center;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.resend-btn:disabled {
+    color: #aeb5c4;
+    cursor: not-allowed;
+}
+
+
+/* Main Button */
+
+.main-btn {
+    width: 100%;
+    min-height: 34px;
+    padding: 10px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: .2s ease;
+    margin-top: 20px;
+}
+
+.main-btn:hover {
+    background: var(--primary-dark);
+}
+
+.main-btn span {
+    font-size: 14px;
+}
+
+
+/* Messages */
+
+.message {
+    min-height: 12px;
+    font-size: 9px;
+    text-align: center;
+}
+
+.message.error {
+    color: #d34c58;
+}
+
+.message.success {
+    color: #23865d;
+}
+
+
+/* Security Note */
+
+.security-note {
+    width: min(100%, 770px);
+    min-height: 20px;
+    padding: 2px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    background: #e9fbf3;
+    color: #32936d;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 20px;
+    min-height: 20px;
+    font-size: 11px;
+    padding-top: 30px;
+}
+
+.security-icon {
+    font-size: 12px;
+    font-weight: 800;
+   
+}
+
+
+/* Back to Login */
+
+.back-login {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 0 0 0;
+}
+
+.back-login:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer */
+
+.footer {
+    width: 100%;
+    min-height: 35px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #929bad;
+    font-size: 8px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--primary);
+}
+
+
+
+/* Medium Screen Sizes */
+
+.navbar {
+    min-height: 70px;
+}
+
+.brand {
+    font-size: 20px;
+}
+
+.nav-links a,
+.help-link {
+    font-size: 15px;
+}
+
+.main-content {
+    
+    gap: 15px;
+}
+
+.page-heading {
+    gap: 8px;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+}
+
+.page-heading > p {
+    font-size: 20px;
+}
+
+.steps {
+    font-size: 15px;
+    gap: 15px;
+    padding: 10px;
+}
+
+.reset-cards {
+    max-width: 1100px;
+    gap: 20px;
+    height: 400px;
+}
+
+.reset-card {
+    min-height: 300px;
+    padding: 42px 22px 22px;
+    gap: 20px;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+}
+
+.card-heading p {
+    font-size: 11px;
+}
+
+.form-group label {
+    font-size: 11px;
+}
+
+.form-group input {
+    height: 40px;
+    font-size: 12px;
+}
+
+.card-description {
+    font-size: 11px;
+}
+
+.otp-input {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.resend-btn {
+    font-size: 11px;
+}
+
+.main-btn {
+    min-height: 40px;
+    font-size: 12px;
+}
+
+
+
+.back-login {
+    font-size: 12px;
+}
+
+.footer {
+    font-size: 10px;
+}
