@@ -1,15 +1,24 @@
 
 const toast = document.getElementById("toast");
 
+const menuToggle = document.querySelector(".menu-toggle");
 
-// Show Toast
+const nav = document.querySelector(".main-nav");
+
+let toastTimer;
+
+
+// Show Toast Message
+
 function showToast(message) {
 
     toast.textContent = message;
 
     toast.classList.add("show");
 
-    setTimeout(function () {
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
 
         toast.classList.remove("show");
 
@@ -18,79 +27,146 @@ function showToast(message) {
 }
 
 
-// Schedule Meeting
-const addMeetingBtn = document.getElementById("addMeetingBtn");
+// Calendar Days
 
-addMeetingBtn.addEventListener("click", function () {
+const days = document.querySelectorAll(".day");
 
-    showToast("سيتم فتح نموذج جدولة مقابلة قريبًا.");
+days.forEach((day) => {
+
+    day.addEventListener("click", () => {
+
+        days.forEach((item) => {
+
+            item.classList.remove("active");
+
+        });
+
+        day.classList.add("active");
+
+        const selectedDay = day.querySelector("strong").textContent;
+
+        showToast(`تم اختيار يوم ${selectedDay} أكتوبر`);
+
+    });
 
 });
 
 
-// Schedule Calendar
-const scheduleBtn = document.getElementById("scheduleBtn");
+// Add New Interview
 
-scheduleBtn.addEventListener("click", function () {
+document.getElementById("addInterview").addEventListener("click", () => {
 
-    showToast("جدول المقابلات محدث.");
+    showToast("تم فتح نموذج إضافة مقابلة جديدة");
 
 });
 
 
 // Join Meeting
-const joinMeetingBtn = document.getElementById("joinMeetingBtn");
 
-joinMeetingBtn.addEventListener("click", function () {
+document.querySelectorAll(".meeting-link").forEach((button) => {
 
-    showToast("رابط الاجتماع غير متاح حاليًا.");
+    button.addEventListener("click", () => {
+
+        showToast("جاري تجهيز غرفة المقابلة");
+
+    });
 
 });
 
 
-// Select Question
-const questionItems = document.querySelectorAll(".question-item");
+// Meeting Details
 
-questionItems.forEach(function (question) {
+document.querySelectorAll(".meeting-info").forEach((button) => {
 
-    question.addEventListener("click", function () {
+    button.addEventListener("click", () => {
 
-        questionItems.forEach(function (item) {
+        showToast("جاري عرض تفاصيل المقابلة");
 
-            item.classList.remove("selected");
+    });
+
+});
+
+
+// Send Reminder
+
+document.querySelectorAll(".reminder-btn").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        showToast("تم تجهيز التذكير للمرشح");
+
+    });
+
+});
+
+
+// Edit Meeting Time
+
+document.querySelectorAll(".edit-btn").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        showToast("جاري فتح تعديل موعد المقابلة");
+
+    });
+
+});
+
+
+// AI Assistant
+
+document.getElementById("assistantBtn").addEventListener("click", () => {
+
+    showToast("جاري تجهيز التوصيات الذكية");
+
+});
+
+
+// Calendar Sync
+
+document.getElementById("syncBtn").addEventListener("click", () => {
+
+    showToast("ميزة مزامنة التقويم تحتاج إلى ربط الحساب");
+
+});
+
+
+// Mobile Menu
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = nav.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+
+});
+
+
+// Navbar Links
+
+document.querySelectorAll(".main-nav a").forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        event.preventDefault();
+
+        document.querySelectorAll(".main-nav a").forEach((item) => {
+
+            item.classList.remove("active");
 
         });
 
-        this.classList.add("selected");
+        link.classList.add("active");
 
-        showToast("تم اختيار السؤال.");
+        nav.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.textContent = "☰";
 
     });
 
 });
 
-
-// Generate Questions
-const generateBtn = document.getElementById("generateBtn");
-
-generateBtn.addEventListener("click", function () {
-
-    questionItems.forEach(function (question) {
-
-        question.classList.remove("selected");
-
-    });
-
-    showToast("تم تحديث الأسئلة المقترحة.");
-
-});
-
-
-// Company Name
-const savedCompanyName = localStorage.getItem("companyName");
-
-if (savedCompanyName) {
-
-    document.getElementById("navCompanyName").textContent = savedCompanyName;
-
-}

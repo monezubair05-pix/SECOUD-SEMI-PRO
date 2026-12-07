@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,268 +8,232 @@
     <title>HirePath - Student Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="page">
+    <div class="page">
 
-    <!-- Navbar -->
-    <header class="navbar">
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="div">
+                <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
 
-        <a href="#" class="logo">HirePath</a>
+                <a href="#" class="logo">HirePath</a>
 
-        <nav class="nav-links">
-            <a href="../seriesS1/index.html" class="active">الرئيسية</a>
-            <a href="../seriesS2/index.html">الوظائف</a>
-            <a href="../seriesS3/INDEX.HTML">طالب</a>
-            <a href="../seriesS4/index.html">السيرة والتقييمات</a>
-            <a href="../seriesS5/index.html">حسابي</a>
-        </nav>
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="ابحث عن مهارات أو وظيفة..."
-        >
-
-       
-
-    </header>
-
-
-    <!-- Main Dashboard -->
-    <main class="dashboard">
-
-        <!-- Dashboard Heading -->
-        <div class="dashboard-heading">
-
-            <div>
-                <h1>مسارك المهني يبدأ بخطوة</h1>
-
-                <p>
-                    فرص مميزة تناسب مهاراتك وطموحاتك — أنت تحدثت منذ دقائق
-                </p>
             </div>
 
-            <span class="profile-status">
-                ✓ ملفك مكتمل
-            </span>
+            <nav class="nav-links">
+                <a href="../seriesS1/index.html" class="active">الرئيسية</a>
+                <a href="../seriesS2/index.html">الوظائف</a>
+                <a href="../seriesS3/INDEX.HTML">طالباتي</a>
+                <a href="../seriesS4/index.html">السيرة والتقييمات</a>
+                <a href="../seriesS5/index.html">حسابي</a>
+            </nav>
+            <div class="search-box" width="20px">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="ابحث عن فرصة">
+            </div>
+            <div class="nav-actions">
 
-        </div>
+                <button class="nav-icon notification-icon" id="notificationBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
 
-
-        <div class="dashboard-grid">
-
-            <!-- Left Side: Skills -->
-            <aside class="skills-card">
-
-                <h3>جاهزيتك لسوق العمل</h3>
-
-                <div class="percentage" id="percentage">
-                    78%
-                </div>
-
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-
-                <p class="remaining">
-                    باقي ٢٢٪ على هدفك كمطور واجهات
-                </p>
+                <a href="../seriesS5/index.html" class="nav-icon account-icon">
+                    <i class="fa-regular fa-user"></i>
+                </a>
 
 
-                <div class="skill-item">
-
-                    <h4>أساسيات الويب</h4>
-
-                    <span class="skill-percent">100%</span>
-
-                    <p>مكتملة • HTML & CSS</p>
-
-                </div>
+            </div>
 
 
-                <div class="skill-item">
-
-                    <h4>TypeScript</h4>
-
-                    <span class="skill-percent">65%</span>
-
-                    <p>٤ من ٦ دروس مكتملة</p>
-
-                </div>
 
 
-                <div class="skill-item">
 
-                    <h4>Next.js</h4>
-
-                    <span class="skill-percent">قريباً</span>
-
-                    <p>خطوتك التالية نحو فرص أكثر</p>
-
-                </div>
-
-            </aside>
+        </header>
 
 
-            <!-- Right Side -->
-            <section class="main-content">
 
-                <!-- Welcome Banner -->
-                <div class="welcome-banner">
 
+        <main class="dashboard">
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+                <div class="welcome-content">
                     <span class="ai-label">
-                        مساعدك المهني الذكي
+                        <i class="fa-solid fa-sparkles"></i>
+                        ذكاء اصطناعي تفاعلي
                     </span>
 
-                    <h2>
-                        أهلاً أحمد، فرصتك الجاية أقرب!
-                    </h2>
+                    <h1>
+                        مرحباً بك، <span id="welcomeName"></span> 👋
+                    </h1>
 
-                    <p>
-                        وجدنا لك 14 فرصة جديدة تناسب مهاراتك في تطوير الواجهات.
+                    <p>اكتشف الوظائف والتدريبات المتوافقة مع مهاراتك بدقة الذكاء
+                        الاصطناعي، وابنِ مسارك الوظيفي بثقة.
                     </p>
-
-                    <button id="exploreBtn">
-                        استكشف الـ 14 وظيفة
-                    </button>
-
                 </div>
 
-
-                <!-- Jobs -->
-                <div class="jobs-section">
-
-                    <h2>فرص موصى بها لك</h2>
-
-                    <div class="jobs-grid" id="jobsGrid">
-
-                        <!-- Job 1 -->
-                        <article class="job-card">
-
-                            <div class="job-top">
-
-                                <strong class="company-name">
-                                    Paymob
-                                </strong>
-
-                                <span class="match">
-                                    95% توافق
-                                </span>
-
-                            </div>
-
-                            <h3>مطور واجهات أمامية</h3>
-
-                            <p class="job-location">
-                                المعادي، القاهرة • هجين • دوام كامل
-                            </p>
-
-                            <strong class="salary">
-                                15K–20K EGP / شهرياً
-                            </strong>
-
-                            <div class="tags">
-                                <span>React</span>
-                                <span>TypeScript</span>
-                            </div>
-
-                            <a href="#" class="job-link">
-                                عرض الفرصة ←
-                            </a>
-
-                        </article>
+                <button class="explore-btn" id="exploreBtn">
+                    استكشف الفرص
+                </button>
+            </section>
 
 
-                        <!-- Job 2 -->
-                        <article class="job-card">
+            <!-- Statistics -->
 
-                            <div class="job-top">
+            <section class="stats-grid">
 
-                                <strong class="company-name">
-                                    Swvl
-                                </strong>
-
-                                <span class="match">
-                                    89% توافق
-                                </span>
-
-                            </div>
-
-                            <h3>مطور React مبتدئ</h3>
-
-                            <p class="job-location">
-                                القرية الذكية • هجين • دوام كامل
-                            </p>
-
-                            <strong class="salary">
-                                12K–18K EGP / شهرياً
-                            </strong>
-
-                            <div class="tags">
-                                <span>React</span>
-                                <span>TypeScript</span>
-                            </div>
-
-                            <a href="#" class="job-link">
-                                عرض الفرصة ←
-                            </a>
-
-                        </article>
-
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h2 class="green">مكتمل 100%</h2>
+                        <p>الأساسيات</p>
                     </div>
+                    <i class="fa-regular fa-circle-check green"></i>
+                </div>
 
-                    <p id="noResults" class="no-results">
-                        لا توجد نتائج مطابقة للبحث.
-                    </p>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h2 class="purple">78%</h2>
+                        <p>جاهزية المسار المهني</p>
+                    </div>
+                </div>
 
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h2 class="green  third-stat">توافق 92%</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h2 class="purple">+14</h2>
+                        <p>فرصة جديدة</p>
+                    </div>
                 </div>
 
             </section>
 
-        </div>
 
 
-        <!-- Bottom Learning Banner -->
-        <section class="learning-banner">
 
-            <div>
-                <h3>قوي ملفك بمهارة واحدة اليوم</h3>
+            <!-- Dashboard Content -->
+            <section class="dashboard-grid">
 
-                <p>
-                    أكمل مشروع Next.js الخاص بك واجعل ملفك أكثر جاذبية للفرص الموصى بها.
-                </p>
-            </div>
+                <!-- Recommended Jobs -->
+                <div class="dashboard-card jobs-card" id="recommendedJobs">
 
-            <button id="learningBtn">
-                تابع مسار التعلم
-            </button>
+                    <div class="card-heading">
+                        <h2>
+                            <i class="fa-solid fa-star heading-icon"></i>
+                            فرص مقترحة لك
+                        </h2>
 
-        </section>
+                        <a href="../JOPpage/index.html">عرض الكل</a>
+                    </div>
 
-    </main>
+                    <div class="job-item">
+
+                        <div class="job-header">
+
+                            <div class="company-logo">TC</div>
+
+                            <div class="job-details">
+                                <h3>مطور واجهات أمامية</h3>
+                                <p>TechCorp &nbsp; • &nbsp; الرياض (عن بُعد)</p>
+                            </div>
+
+                        </div>
+
+                        <div class="job-skills">
+                            <span>React</span>
+                            <span>Tailwind CSS</span>
+                            <span>TypeScript</span>
+                            <span>دوام كامل</span>
+                        </div>
+
+                        <div class="job-footer">
+
+                            <button class="apply-btn" type="button">
+                                تقديم الآن
+                            </button>
+
+                            <button class="save-btn" type="button" aria-label="حفظ الوظيفة">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
 
-    <!-- Footer -->
-    <footer class="footer">
+                <!-- Skills Analysis -->
 
-        <p>
-            جميع الحقوق محفوظة — HirePath © ٢٠٢٦
-        </p>
+                <div class="dashboard-card skills-card">
 
-        <p>
-            فرص حقيقية لمستقبل أفضل
-        </p>
+                    <!-- العنوان الرئيسي مع أيقونة الرسم البياني -->
+                    <div class="card-heading">
+                        <h2>
+                            <i class="fa-solid fa-arrow-trend-up heading-icon"></i>
+                            تحليل المهارات والمسار
+                        </h2>
+                    </div>
 
-    </footer>
+                    <!-- العنوان الفرعي -->
+                    <p class="skills-subtitle">خطوة بخطوة</p>
 
-</div>
+                    <!-- صندوق نسبة التأهيل -->
+                    <div class="readiness-box">
+                        <span>أنت مؤهل بنسبة <strong id="readiness-percent">78%</strong> للوظائف القيادية</span>
+                    </div>
 
-<script src="script.js"></script>
+                    <!-- شريط التقدم العام أسفل الصندوق -->
+                    <div class="overall-progress-track">
+                        <div class="overall-progress-fill" data-progress="78%"></div>
+                    </div>
 
+                    <!-- قائمة المهارات والمسار -->
+                    <div class="skills-list">
+
+                        <!-- البطاقة الأولى: قيد الإنجاز -->
+                        <div class="skill-item active-skill">
+                            <div class="skill-icon-wrapper in-progress">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="skill-details">
+                                <span class="skill-title">TypeScript</span>
+                                <span class="skill-status">قيد الإنجاز 65%</span>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة الثانية: الخطوة القادمة (مغلقة) -->
+                        <div class="skill-item locked-skill">
+                            <div class="skill-icon-wrapper locked">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div class="skill-details">
+                                <span class="skill-title">Next.js & C#</span>
+                                <span class="skill-status">الخطوة القادمة</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <script src="./script.js"></script>
 </body>
+
 </html>

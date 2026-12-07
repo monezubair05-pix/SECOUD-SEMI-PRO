@@ -1,289 +1,494 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HirePath | المقابلات</title>
+
+    <title>HirePath | جدول المقابلات</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
     <!-- Navbar -->
+
+     <!-- Navbar -->
     <header class="navbar">
+        <div class="container nav-content">
 
-        <div class="brand">
-            <h2>HirePath</h2>
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
+
+            <a href="#" class="logo">HirePath</a>
+
+
+            <!-- روابط التنقل (وسط) -->
+            <nav class="nav-links" id="navLinks">
+                <a href="../seriesC1/index.html" class="nav-link ">لوحة التحكم</a>
+                <a href="../seriesC2/index.html" class="nav-link ">الوظائف</a>
+                <a href="../seriesC3/index.html" class="nav-link">فرز المرشحين</a>
+                <a href="../interviewC4/INDEX.HTML" class="nav-link active">المقابلات</a>
+                <a href="../ProfileC/index.html" class="nav-link">ملف الشركة</a>
+            </nav>
+
+            <!-- أزرار الحساب (يسار) -->
+            <div class="nav-actions">
+                <button class="icon-btn" title="الملف الشخصي">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn outline" id="notifBtn" title="الإشعارات">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="company-badge">DigiTech</div>
+            </div>
         </div>
-
-        <nav class="nav-links">
-            <a href="../seriesC1/index.html">لوحة التحكم</a>
-            <a href="../seriesC2/index.html">الوظائف</a>
-            <a href="../seriesC3/index.html">فرز المرشحين</a>
-            <a href="../interviewC4/INDEX.HTML" class="active">المقابلات</a>
-            <a href="../ProfileC/index.html">ملف الشركة</a>
-        </nav>
-
-        <div class="company-info">
-            <strong id="navCompanyName"></strong>
-            <small>● حساب الشركه </small>
-        </div>
-
     </header>
 
 
-    <main class="main-container">
+    <!-- Main Page -->
 
-        <!-- Page Header -->
-        <section class="page-header">
+    <main class="page">
+
+        <!-- Page Heading -->
+
+        <section class="page-heading">
 
             <div>
-                <h1>مقابلات منظمة، قرارات أوضح.</h1>
-                <p>تابع المواعيد وجدول المقابلات بسهولة من مكان واحد.</p>
+                <h1>جدول المقابلات</h1>
+
+                <p>
+                    تابع وجدول المقابلات وتقدم المتقدمين
+                </p>
             </div>
 
-            <div class="header-actions">
-                <button class="schedule-btn" id="scheduleBtn">
-                    جدولة التقويم
+            <button class="add-interview" id="addInterview">
+                + دعوة جديدة
+            </button>
+
+        </section>
+
+
+        <!-- Calendar -->
+
+        <section class="calendar-section">
+
+            <div class="calendar-header">
+
+                <h3>أكتوبر 2024</h3>
+
+                <span>الأسبوع الحالي</span>
+
+            </div>
+
+            <div class="calendar-days">
+
+                <button class="day">
+                    <span>السبت</span>
+                    <strong>19</strong>
                 </button>
 
-                <button class="add-btn" id="addMeetingBtn">
-                    + جدولة مقابلة
+                <button class="day">
+                    <span>الأحد</span>
+                    <strong>20</strong>
                 </button>
+
+                <button class="day active">
+                    <span>الإثنين</span>
+                    <strong>21</strong>
+                </button>
+
+                <button class="day">
+                    <span>الثلاثاء</span>
+                    <strong>22</strong>
+                </button>
+
+                <button class="day">
+                    <span>الأربعاء</span>
+                    <strong>23</strong>
+                </button>
+
+                <button class="day">
+                    <span>الخميس</span>
+                    <strong>24</strong>
+                </button>
+
+                <button class="day">
+                    <span>الجمعة</span>
+                    <strong>25</strong>
+                </button>
+
             </div>
 
         </section>
 
 
-        <!-- Main Layout -->
-        <section class="interviews-layout">
+        <!-- Dashboard Layout -->
 
-            <!-- Calendar Section -->
-            <div class="main-content">
+        <div class="dashboard-layout">
 
-                <section class="calendar-card">
 
-                    <div class="calendar-header">
+            <!-- Interviews Section -->
 
-                        <div>
-                            <h2 id="weekTitle">15 – 19 نوفمبر 2026</h2>
-                            <p>توقيت القاهرة GMT+3</p>
+            <section class="interviews-section">
+
+                <div class="section-heading">
+
+                    <h2>جدول اليوم والمواعيد الأقرب</h2>
+
+                    <span>مقابلات مجدولة</span>
+
+                </div>
+
+
+                <div class="interviews-list">
+
+
+                    <!-- Interview 1 -->
+
+                    <article class="interview-card">
+
+                        <div class="card-top">
+
+                            <span class="interview-status urgent">
+                                باقي 30 دقيقة
+                            </span>
+
+                            <span class="interview-time">
+                                اليوم - 02:00 مساءً
+                            </span>
+
                         </div>
 
-                        <span class="connected-badge">
-                            ✓ متصل بـ Google
-                        </span>
 
-                    </div>
+                        <div class="interview-content">
 
+                            <div class="candidate-info">
 
-                    <!-- Calendar -->
-                    <div class="calendar-wrapper">
+                                <img
+                                    src="https://i.pravatar.cc/100?img=12"
+                                    alt="أحمد محمد"
+                                >
 
-                        <div class="calendar-grid">
+                                <div>
+                                    <h3>مقابلة تقنية Frontend</h3>
 
-                            <!-- Time Column -->
-                            <div class="time-column">
-                                <div class="calendar-heading"></div>
-                                <span>09:00 ص</span>
-                                <span>10:00 ص</span>
-                                <span>11:00 ص</span>
-                                <span>12:00 م</span>
-                                <span>01:00 م</span>
-                                <span>02:00 م</span>
-                            </div>
+                                    <p>المرشح: أحمد محمد</p>
 
-
-                            <!-- Day 15 -->
-                            <div class="day-column">
-
-                                <div class="day-heading">
-                                    <strong>15</strong>
-                                    <small>الأحد</small>
-                                </div>
-
-                                <div class="day-events">
-                                    <div class="event event-purple event-one">
-                                        <strong>عمر حسن</strong>
-                                        <small>Meet • 12:00 م</small>
-                                    </div>
+                                    <small>
+                                        React, JavaScript, HTML, CSS
+                                    </small>
                                 </div>
 
                             </div>
 
 
-                            <!-- Day 16 -->
-                            <div class="day-column">
+                            <div class="interview-details">
 
-                                <div class="day-heading">
-                                    <strong>16</strong>
-                                    <small>الإثنين</small>
+                                <div class="match-score">
+                                    <strong>92%</strong>
+                                    <span>توافق المرشح</span>
                                 </div>
 
-                                <div class="day-events">
-                                    <div class="event event-green event-two">
-                                        <strong>سارة محمد</strong>
-                                        <small>Meet • 10:00 ص</small>
-                                    </div>
+                                <div class="meeting-type">
+                                    <span>المقابلة التالية</span>
+                                    <small>مقابلة تقنية</small>
                                 </div>
-
-                            </div>
-
-
-                            <!-- Day 17 -->
-                            <div class="day-column">
-
-                                <div class="day-heading">
-                                    <strong>17</strong>
-                                    <small>الثلاثاء</small>
-                                </div>
-
-                                <div class="day-events"></div>
-
-                            </div>
-
-
-                            <!-- Day 18 -->
-                            <div class="day-column selected-day">
-
-                                <div class="day-heading">
-                                    <strong>18</strong>
-                                    <small>الأربعاء</small>
-                                </div>
-
-                                <div class="day-events">
-                                    <div class="event event-purple event-three">
-                                        <strong>أحمد علي</strong>
-                                        <small>Meet • 02:00 م</small>
-                                    </div>
-                                </div>
-
-                            </div>
-
-
-                            <!-- Day 19 -->
-                            <div class="day-column">
-
-                                <div class="day-heading">
-                                    <strong>19</strong>
-                                    <small>الخميس</small>
-                                </div>
-
-                                <div class="day-events"></div>
 
                             </div>
 
                         </div>
 
-                    </div>
 
-                </section>
-
-
-                <!-- Upcoming Interview -->
-                <section class="upcoming-card">
-
-                    <div class="upcoming-info">
-
-                        <span class="upcoming-badge">المقابلة التالية</span>
-
-                        <h2>أحمد علي – مطور واجهات أمامية</h2>
-
-                        <p>
-                            الأربعاء 18 نوفمبر • 02:00 م – 02:30 م
-                        </p>
-
-                        <small>
-                            React • JavaScript • TypeScript
-                        </small>
-
-                    </div>
-
-                    <div class="upcoming-actions">
-
-                        <span class="match-badge">95% تطابق</span>
-
-                        <button class="join-btn" id="joinMeetingBtn">
-                            الانضمام إلى Meet
+                        <button class="meeting-link">
+                            🎥 الانضمام لغرفة المقابلة المباشرة
                         </button>
 
+                    </article>
+
+
+
+                    <!-- Interview 2 -->
+
+                    <article class="interview-card">
+
+                        <div class="card-top">
+
+                            <span class="interview-status completed">
+                                مؤجلة
+                            </span>
+
+                            <span class="interview-time">
+                                غداً الثلاثاء - 11:30 صباحاً
+                            </span>
+
+                        </div>
+
+
+                        <div class="interview-content">
+
+                            <div class="candidate-info">
+
+                                <img
+                                    src="https://i.pravatar.cc/100?img=47"
+                                    alt="مريم حسن"
+                                >
+
+                                <div>
+                                    <h3>مقابلة تقييم التصميم UI/UX</h3>
+
+                                    <p>المرشحة: مريم حسن السيد</p>
+
+                                    <small>
+                                        خبرة في التصميم وتجربة المستخدم
+                                    </small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="interview-details">
+
+                                <div class="meeting-type">
+                                    <span>المهارات المطلوبة</span>
+
+                                    <small>
+                                        UI Research
+                                        <br>
+                                        Figma System
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="meeting-info">
+                            تفاصيل الموعد والتسلسل المستقبلي بالذكاء الاصطناعي
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- Interview 3 -->
+
+                    <article class="interview-card">
+
+                        <div class="card-top">
+
+                            <span class="interview-status pending">
+                                قيد تأكيد المرشح
+                            </span>
+
+                            <span class="interview-time">
+                                الأربعاء - 01:00 ظهراً
+                            </span>
+
+                        </div>
+
+
+                        <div class="interview-content">
+
+                            <div class="candidate-info">
+
+                                <img
+                                    src="https://i.pravatar.cc/100?img=14"
+                                    alt="كريم عبد الرحمن"
+                                >
+
+                                <div>
+                                    <h3>مقابلة الموارد البشرية HR</h3>
+
+                                    <p>المرشح: كريم عبد الرحمن</p>
+
+                                    <small>
+                                        المرحلة النهائية من التوظيف
+                                    </small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="interview-details">
+
+                                <div class="meeting-type">
+                                    <span>تفاصيل المقابلة</span>
+
+                                    <small>
+                                        مراجعة المهارات والخبرات
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="interview-actions">
+
+                            <button class="secondary-btn reminder-btn">
+                                إرسال تذكير
+                            </button>
+
+                            <button class="secondary-btn edit-btn">
+                                تعديل التوقيت
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+
+                <!-- Today's Summary -->
+
+                <div class="sidebar-card summary-card">
+
+                    <h3>ملخص المقابلات اليومية</h3>
+
+                    <div class="summary-info">
+
+                        <p>
+                            <span>إجمالي المقابلات</span>
+                            <strong>3 مقابلات مجدولة</strong>
+                        </p>
+
+                        <p>
+                            <span>اليوم</span>
+                            <strong>الإثنين 21 أكتوبر</strong>
+                        </p>
+
+                        <p>
+                            <span>الوقت</span>
+                            <strong>02:00 م</strong>
+                        </p>
+
+                        <p>
+                            <span>Meeting</span>
+                            <strong>HirePath HD Video</strong>
+                        </p>
+
+                        <p>
+                            <span>الحالة</span>
+                            <strong>3 مواعيد قيد المتابعة</strong>
+                        </p>
+
                     </div>
 
-                </section>
-
-            </div>
+                </div>
 
 
-            <!-- Questions Sidebar -->
-            <aside class="questions-card">
 
-                <div class="questions-heading">
+                <!-- Statistics -->
 
-                    <span class="ai-badge">مساعد المقابلات</span>
+                <div class="sidebar-card statistics-card">
 
-                    <h2>5 أسئلة أكثر صلة بالوظيفة</h2>
+                    <div class="stat-item">
+
+                        <strong>14</strong>
+                        <span>المقابلات</span>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <strong>3</strong>
+                        <span>قيد التأكيد</span>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <strong>5</strong>
+                        <span>المكتملة</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI Assistant -->
+
+                <div class="sidebar-card ai-card">
+
+                    <span class="card-label">متاح</span>
+
+                    <h3>مساعد HirePath الذكي</h3>
 
                     <p>
-                        مجموعة أسئلة تساعدك على تقييم مهارات المرشح
-                        وتحديد مستوى توافقه مع الوظيفة.
+                        يقوم المساعد الذكي بتحليل المقابلات
+                        وتقديم توصيات تساعدك على اختيار أفضل
+                        المرشحين بناءً على مهاراتهم وخبراتهم.
                     </p>
 
-                </div>
-
-
-                <div class="questions-list">
-
-                    <button class="question-item">
-                        <span>1.</span>
-                        كيف يمكنك حل مشكلة في تطبيق React كبير؟
-                    </button>
-
-                    <button class="question-item">
-                        <span>2.</span>
-                        ما مدى خبرتك في التعامل مع Next.js؟
-                    </button>
-
-                    <button class="question-item">
-                        <span>3.</span>
-                        كيف تختبر أداء واجهة برمجية؟
-                    </button>
-
-                    <button class="question-item">
-                        <span>4.</span>
-                        اشرح طريقة تعاملك مع API في React.
-                    </button>
-
-                    <button class="question-item special-question">
-                        <span>5.</span>
-                        كيف يمكنك تحسين تجربة المستخدم؟
+                    <button id="assistantBtn">
+                        عرض التوصيات الذكية
                     </button>
 
                 </div>
 
 
-                <button class="generate-btn" id="generateBtn">
-                    إعادة توليد 5 أسئلة
-                </button>
 
-                <p class="questions-footer">
-                    الأسئلة مقترحة بالذكاء الاصطناعي
-                </p>
+                <!-- Calendar Integration -->
+
+                <div class="sidebar-card integration-card">
+
+                    <span class="card-label">متاح</span>
+
+                    <h3>مزامنة Google Calendar & Outlook</h3>
+
+                    <p>
+                        يمكنك ربط حسابك لمزامنة مواعيد المقابلات
+                        وإدارة جدولك بسهولة.
+                    </p>
+
+                    <button id="syncBtn">
+                        مزامنة التقويم
+                    </button>
+
+                </div>
+
 
             </aside>
 
-        </section>
+        </div>
 
     </main>
 
 
-    <!-- Toast -->
+    <!-- Toast Message -->
+
     <div class="toast" id="toast"></div>
 
 
     <script src="script.js"></script>
 
 </body>
+
 </html>

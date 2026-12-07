@@ -84,12 +84,15 @@ navLinks.forEach(function (link) {
 
 
 // Company Name
-const savedCompanyName = localStorage.getItem("companyName");
+const savedCompany = localStorage.getItem("companyData");
 
-if (savedCompanyName) {
+if (savedCompany) {
+    const companyData = JSON.parse(savedCompany);
 
-    document.getElementById("navCompanyName").textContent = savedCompanyName;
+    document.getElementById("navCompanyName").textContent =
+        companyData.companyName;
 
-    document.getElementById("welcomeCompany").textContent = savedCompanyName;
-
+    document.getElementById("welcomeCompany").textContent =
+        "مرحباً، " + companyData.companyName;
 }
+

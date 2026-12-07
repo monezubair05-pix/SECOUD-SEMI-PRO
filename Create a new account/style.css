@@ -358,35 +358,50 @@ body {
 
 /* Welcome Panel */
 .welcome-panel {
-    grid-column: 2;
-    grid-row: 1;
-    min-height: 590px;
-    padding: 36px 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 15px;
-    border-radius: 19px;
-    background: #4338c9;
-    color: var(--white);
+  flex: 1;
+  min-width: 0;
+  background-color: #e8edfb;
+  border-radius: 16px;
+  padding: 36px 30px;
 }
 
-.welcome-intro {
-    text-align: right;
-    margin-bottom: 10px;
+.welcome-logo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 18px;
 }
 
-.welcome-intro h2 {
-    margin-bottom: 10px;
-    font-size: clamp(21px, 2vw, 26px);
-    font-weight: 800;
+.welcome-panel h2 {
+  font-size: 26px;
+  line-height: 1.4;
+  margin-bottom: 12px;
 }
 
-.welcome-intro p {
-    color: #d0ccff;
-    font-size: 17px;
+.welcome-panel p {
+  font-size: 14px;
+  color: #4a5270;
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+.features {
+  list-style: none;
 }
 
+.features li {
+  background-color: white;
+  color: #4a35c8;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.features li:last-child {
+  margin-bottom: 0;
+}
 .info-box {
     padding: 20px 22px;
     min-height: 125px;

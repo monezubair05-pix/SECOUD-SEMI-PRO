@@ -1,238 +1,461 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HirePath | لوحة تحكم الشركة</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HirePath - لوحة تحكم الشركات</title>
+    <!-- خط Cairo العربي -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- ================= Navbar ================= -->
     <header class="navbar">
+        <div class="container nav-content">
 
-        <a href="#" class="brand">HirePath</a>
+                <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
 
-        <nav class="nav-links">
-            <a href="../seriesC1/index.html" class="active">لوحة التحكم</a>
-            <a href="../seriesC2/index.html">الوظائف</a>
-            <a href="../seriesC3/index.html">فرز المرشحين</a>
-            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
-            <a href="../ProfileC/index.html">ملف الشركة</a>
-        </nav>
+                <a href="#" class="logo">HirePath</a>
 
-        <div class="company-info">
-            <strong id="navCompanyName"></strong>
-            <span>حساب الشركة</span>
+
+            <!-- روابط التنقل (وسط) -->
+            <nav class="nav-links" id="navLinks">
+                <a href="../seriesC1/index.html" class="nav-link active">لوحة التحكم</a>
+                <a href="../seriesC2/index.html" class="nav-link">الوظائف</a>
+                <a href="../seriesC3/index.html" class="nav-link">فرز المرشحين</a>
+                <a href="../seriesC3/index.html" class="nav-link">المقابلات</a>
+                <a href="../ProfileC/index.html" class="nav-link">ملف الشركة</a>
+            </nav>
+
+            <!-- أزرار الحساب (يسار) -->
+            <div class="nav-actions">
+                <button class="icon-btn" title="الملف الشخصي">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn outline" id="notifBtn" title="الإشعارات">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="company-badge">DigiTech</div>
+            </div>
         </div>
-
     </header>
 
+    <!-- ================= Main Content ================= -->
+    <main class="container main-wrapper">
 
-    <!-- Main -->
-    <main class="dashboard">
-
-        <!-- Welcome -->
-        <section class="welcome-section">
-
-            <div class="welcome-text">
-                <h1>صباح الخير، فريق <span id="welcomeCompany">DigiTech</span></h1>
-                <p>إليك ملخص نشاط شركتك وأهم التحديثات لهذا اليوم.</p>
+        <!-- 1. Welcome Banner -->
+        <section class="card welcome-banner">
+            <div class="welcome-right">
+                <span class="ai-status">
+                    <span class="dot"></span> منظومة الذكاء الاصطناعي نشطة
+                </span>
+                <h1 id="navCompanyName">مرحباً، الشركة</h1>
+                <p>لديك <strong class="highlight-text">18 متقدماً جديداً</strong> مؤهلاً بدرجة عالية اليوم. تدفق المواهب
+                    يسير بوتيرة ممتازة!</p>
             </div>
 
-            <div class="welcome-actions">
-                <span class="status">● شركة موثقة</span>
-                <button class="primary-btn" id="postJobBtn">+ نشر وظيفة</button>
+            <div class="welcome-left">
+                <span class="date-text">الأحد، 24 مايو</span>
+                <div class="banner-btns">
+                    <button class="btn-primary" id="postJobBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        نشر وظيفة جديدة
+                    </button>
+                    <button class="btn-square" title="التقارير">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Quick Stats Section -->
+        <section class="section-block">
+            <div class="section-header">
+                <h2>المؤشرات السريعة</h2>
+                <span class="muted-small">محدث الآن</span>
             </div>
 
+            <div class="stats-grid">
+                <!-- كارت 1 -->
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">الوظائف النشطة</span>
+                        <div class="stat-value-row">
+                            <span class="stat-num">6</span>
+                            <span class="stat-sub green">متاحة حالياً</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon purple">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- كارت 2 -->
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">إجمالي المتقدمين</span>
+                        <div class="stat-value-row">
+                            <span class="stat-num">142</span>
+                            <span class="stat-sub green">+18 اليوم</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon green">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- كارت 3 -->
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">المقابلات</span>
+                        <div class="stat-value-row">
+                            <span class="stat-num">8</span>
+                            <span class="stat-sub amber">هذا الأسبوع</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon amber">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- كارت 4 -->
+                <div class="card stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">التطابق الذكي</span>
+                        <div class="stat-value-row">
+                            <span class="stat-num">88%</span>
+                            <span class="stat-sub green">ممتاز</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon blue">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                            </polygon>
+                        </svg>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- 3. Application Status Overview -->
+        <section class="card status-overview">
+            <div class="section-header">
+                <div class="title-with-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    <h2>نظرة عامة على حالات الطلبات</h2>
+                </div>
+                <span class="muted-small">142 طلباً</span>
+            </div>
 
-        <!-- Statistics -->
-        <section class="stats-grid">
+            <!-- شريط النسب المئوية -->
+            <div class="progress-bar-container">
+                <div class="bar-segment" style="width: 45%; background: #4F46E5;" title="قيد المراجعة: 64"></div>
+                <div class="bar-segment" style="width: 27%; background: #7C69EF;" title="مؤهل للمقابلة: 38"></div>
+                <div class="bar-segment" style="width: 13%; background: #A5B4FC;" title="تحت المقابلة: 18"></div>
+                <div class="bar-segment" style="width: 8%; background: #10B981;" title="مقبول / عرض عمل: 12"></div>
+                <div class="bar-segment" style="width: 7%; background: #FCA5A5;" title="مرفوض / غير مؤهل: 10"></div>
+            </div>
 
-            <article class="stat-card">
-                <p>وظائف نشطة</p>
-                <strong>8</strong>
-                <span>+2 خلال هذا الشهر</span>
-            </article>
-
-            <article class="stat-card">
-                <p>طلبات توظيف</p>
-                <strong>124</strong>
-                <span>18% عن الشهر الماضي</span>
-            </article>
-
-            <article class="stat-card">
-                <p>مرشح ينطبق +90%</p>
-                <strong>32</strong>
-                <span>مرشحون مناسبون للغاية</span>
-            </article>
-
-            <article class="stat-card">
-                <p>مقابلات هذا الأسبوع</p>
-                <strong>6</strong>
-                <span>مقابلات اليوم</span>
-            </article>
-
+            <!-- أرقام الحالات -->
+            <div class="status-pills">
+                <div class="status-pill">
+                    <span>قيد المراجعة</span>
+                    <strong class="blue-num">64</strong>
+                </div>
+                <div class="status-pill">
+                    <span>مؤهل للمقابلة</span>
+                    <strong class="blue-num">38</strong>
+                </div>
+                <div class="status-pill">
+                    <span>تحت المقابلة</span>
+                    <strong class="blue-num">18</strong>
+                </div>
+                <div class="status-pill">
+                    <span>مقبول / عرض عمل</span>
+                    <strong class="blue-num">12</strong>
+                </div>
+                <div class="status-pill">
+                    <span>مرفوض / غير مؤهل</span>
+                    <strong class="blue-num">10</strong>
+                </div>
+            </div>
         </section>
 
-
-        <!-- Main Dashboard Grid -->
+        <!-- 4. Bottom 3-Column Grid -->
         <section class="dashboard-grid">
 
-            <!-- Candidates -->
-            <article class="panel candidates-panel">
-
-                <div class="panel-heading">
-                    <h2>أفضل المرشحين لوظائفك</h2>
-                    <a href="#" class="view-all">عرض الكل ←</a>
-                </div>
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>المرشح</th>
-                                <th>المهارات</th>
-                                <th>التطابق</th>
-                                <th>الإجراء</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td class="candidate-name">أحمد علي</td>
-                                <td>React · Next.js</td>
-                                <td><span class="match">95%</span></td>
-                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
-                            </tr>
-
-                            <tr>
-                                <td class="candidate-name">سارة محمد</td>
-                                <td>Figma · UI/UX</td>
-                                <td><span class="match">92%</span></td>
-                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
-                            </tr>
-
-                            <tr>
-                                <td class="candidate-name">عمر حسن</td>
-                                <td>Python · SQL</td>
-                                <td><span class="match">90%</span></td>
-                                <td><button class="invite-btn">دعوة للمقابلة</button></td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </article>
-
-
-            <!-- Meeting -->
-            <article class="meeting-card">
-
-                <span class="meeting-date">اليوم • 18 نوفمبر</span>
-
-                <h2>موعدك القادم مع المواهب</h2>
-
-                <h3>أحمد علي</h3>
-
-                <p>مطور واجهات أمامية • تطابق 95%</p>
-
-                <div class="meeting-details">
-                    <span>02:00 م — 02:30 م</span>
-                    <span> | </span>
-                    <span>التوقيت GMT +3</span>
-                </div>
-
-                <p class="meeting-platform">مقابلة تقنية مع فريق التوظيف • Google Meet</p>
-
-                <button class="meeting-btn" id="meetingBtn">
-                    الانضمام إلى Meet
-                </button>
-
-            </article>
-
-
-            <!-- Hiring Journey -->
-            <article class="panel journey-panel">
-
-                <h2>رحلة التوظيف هذا الشهر</h2>
-
-                <div class="journey-stats">
-
-                    <div class="journey-item">
-                        <strong>124</strong>
-                        <span>متقدم</span>
+            <!-- العمود الأيمن: مقابلة اليوم + بانر الملتقى -->
+            <div class="grid-col">
+                <div class="card interview-card">
+                    <div class="card-top-row">
+                        <div>
+                            <h3>مقابلة اليوم القادمة السريعة</h3>
+                            <div class="interview-time">
+                                <strong>02:00 م</strong>
+                                <span>45 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="video-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5"
+                                stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+                            </svg>
+                        </div>
                     </div>
 
-                    <div class="journey-item">
-                        <strong>58</strong>
-                        <span>تحت المراجعة</span>
+                    <div class="candidate-mini-box">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="م. عمر حسن النجار" class="avatar" />
+                        <div class="mini-info">
+                            <h4>م. عمر حسن النجار</h4>
+                            <p>مهندس نظم مدمجة (Embedded Systems)</p>
+                        </div>
+                        <span class="time-badge">قادمة بعد ساعتين</span>
                     </div>
 
-                    <div class="journey-item">
-                        <strong>12</strong>
-                        <span>مقابلة</span>
+                    <div class="meet-status-bar">
+                        <span>جاهز Google Meet</span>
+                        <span>المرشح متصل</span>
                     </div>
 
-                    <div class="journey-item completed">
-                        <strong>4</strong>
-                        <span>تم التعيين</span>
+                    <div class="interview-actions">
+                        <button class="btn-primary full-btn" id="joinMeetBtn">الانضمام للمقابلة</button>
+                        <button class="btn-square" title="ملاحظات المقابلة">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </button>
                     </div>
-
                 </div>
 
-            </article>
+                <!-- بانر ملتقى التوظيف -->
+                <div class="card promo-banner">
+                    <div>
+                        <h3>ملتقى توظيف خريجي 2025</h3>
+                        <p>تصفح أكثر من 400 سيرة ذاتية جاهزة للمقابلة الفورية</p>
+                    </div>
+                    <button class="circle-arrow-btn" title="تصفح الآن">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
 
+            <!-- العمود الأوسط: أحدث المرشحين المتطابقين (AI) -->
+            <div class="grid-col">
+                <div class="section-header">
+                    <div class="title-with-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2">
+                            <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.8 5.7 21l2.3-7L2 9.4h7.6z"></path>
+                        </svg>
+                        <h2>أحدث المرشحين المتطابقين (AI)</h2>
+                    </div>
+                    <a href="#" class="link-all">عرض الكل</a>
+                </div>
 
-            <!-- AI Suggestion -->
-            <article class="panel ai-card">
+                <!-- مرشح 1 -->
+                <div class="card candidate-card">
+                    <div class="candidate-header">
+                        <div class="candidate-profile">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="أحمد محمود" class="avatar-lg" />
+                            <div>
+                                <h4>أحمد محمود عبد الرحمن</h4>
+                                <p class="role-title">مطور Frontend (React / Next.js)</p>
+                                <p class="uni-name">جامعة القاهرة - هندسة حاسبات</p>
+                            </div>
+                        </div>
+                        <span class="match-badge">94%</span>
+                    </div>
 
-                <span class="ai-label">رؤية ذكية</span>
+                    <div class="skills-tags">
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag more">+3 مهارات أخرى</span>
+                    </div>
 
-                <h2>قلل وقت الفرز بنسبة 40%</h2>
+                    <p class="match-note">تطابق عالي مع وظيفة: <strong>Senior Frontend</strong></p>
 
-                <p>
-                    لديك 12 مرشحًا مناسبًا لوظائفك الحالية،
-                    ابدأ بمراجعة ملفاتهم للوصول إلى أصحاب المهارات المتميزة.
-                </p>
+                    <button class="btn-outline-full view-profile-btn" data-name="أحمد محمود عبد الرحمن">
+                        عرض الملف ←
+                    </button>
+                </div>
 
-                <a href="#" id="aiLink">فتح الفرز بالذكاء الاصطناعي ←</a>
+                <!-- مرشح 2 -->
+                <div class="card candidate-card">
+                    <div class="candidate-header">
+                        <div class="candidate-profile">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="سارة إبراهيم" class="avatar-lg" />
+                            <div>
+                                <h4>سارة إبراهيم الدسوقي</h4>
+                                <p class="role-title">مصممة تجربة وواجهة مستخدم UI/UX</p>
+                                <p class="uni-name">جامعة عين شمس - فنون تطبيقية</p>
+                            </div>
+                        </div>
+                        <span class="match-badge">91%</span>
+                    </div>
 
-            </article>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Figma Design System</span>
+                        <span class="skill-tag">User Research</span>
+                        <span class="skill-tag">Prototyping</span>
+                        <span class="skill-tag more">+3 مهارات أخرى</span>
+                    </div>
+
+                    <p class="match-note">تطابق عالي مع وظيفة: <strong>Product Designer</strong></p>
+
+                    <button class="btn-outline-full view-profile-btn" data-name="سارة إبراهيم الدسوقي">
+                        عرض الملف ←
+                    </button>
+                </div>
+            </div>
+
+            <!-- العمود الأيسر: معاينة الوظائف النشطة + أحدث طلبات التقديم -->
+            <div class="grid-col">
+                <!-- معاينة الوظائف النشطة -->
+                <div class="card">
+                    <div class="section-header">
+                        <div class="title-with-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            <h3>معاينة الوظائف النشطة</h3>
+                        </div>
+                        <a href="#" class="link-all">عرض الكل (6)</a>
+                    </div>
+
+                    <div class="list-items">
+                        <div class="job-item">
+                            <div class="job-icon blue">&lt;&gt;</div>
+                            <div class="job-details">
+                                <h4>Senior Frontend Developer</h4>
+                                <span>دوام كامل • القاهرة الجديدة</span>
+                            </div>
+                            <span class="applicants-count">45 متقدم</span>
+                        </div>
+
+                        <div class="job-item">
+                            <div class="job-icon green">✎</div>
+                            <div class="job-details">
+                                <h4>UI/UX Product Designer</h4>
+                                <span>دوام كامل • عن بعد</span>
+                            </div>
+                            <span class="applicants-count">38 متقدم</span>
+                        </div>
+
+                        <div class="job-item">
+                            <div class="job-icon amber">⚙</div>
+                            <div class="job-details">
+                                <h4>Embedded Systems Engineer</h4>
+                                <span>دوام كامل • المعادي، القاهرة</span>
+                            </div>
+                            <span class="applicants-count">29 متقدم</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أحدث طلبات التقديم -->
+                <div class="card">
+                    <div class="section-header">
+                        <div class="title-with-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5"
+                                stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <polyline points="17 11 19 13 23 9"></polyline>
+                            </svg>
+                            <h3>أحدث طلبات التقديم</h3>
+                        </div>
+                        <a href="#" class="link-all">سجل الطلبات</a>
+                    </div>
+
+                    <div class="list-items">
+                        <div class="app-item">
+                            <div class="initials-circle">ي م</div>
+                            <div class="app-details">
+                                <h4>ياسين محمود عبد العظيم</h4>
+                                <span>Senior Frontend • منذ 15 دقيقة</span>
+                            </div>
+                            <span class="badge-tag blue">جديد</span>
+                        </div>
+
+                        <div class="app-item">
+                            <div class="initials-circle">ن س</div>
+                            <div class="app-details">
+                                <h4>نوران سامي الجوهري</h4>
+                                <span>UI/UX Designer • منذ ساعتين</span>
+                            </div>
+                            <span class="badge-tag green">مؤهل</span>
+                        </div>
+
+                        <div class="app-item">
+                            <div class="initials-circle">ك ف</div>
+                            <div class="app-details">
+                                <h4>كريم فاروق متولي</h4>
+                                <span>Embedded Engineer • منذ 5 ساعات</span>
+                            </div>
+                            <span class="badge-tag gray">قيد الفحص</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </section>
-
     </main>
 
-
-    <!-- Toast Message -->
-    <div class="toast" id="toast"></div>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>جميع الحقوق محفوظة — HirePath © 2026</p>
-        <span>معًا نحو فرص أفضل</span>
-    </footer>
-
+    <!-- إشعار تفاعلي بسيط (Toast) -->
+    <div id="toast" class="toast"></div>
 
     <script src="script.js"></script>
-
 </body>
+
 </html>

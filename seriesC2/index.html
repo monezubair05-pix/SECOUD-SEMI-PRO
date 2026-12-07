@@ -1,254 +1,536 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>HirePath | وظائف الشركة</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>HirePath | إدارة الوظائف المعلنة</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- Navbar -->
     <header class="navbar">
+        <div class="container nav-content">
 
-        <a href="#" class="brand">HirePath</a>
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
 
-        <nav class="nav-links">
-            <a href="../seriesC1/index.html">لوحة التحكم</a>
-            <a href="../seriesC2/index.html" class="active">الوظائف</a>
-            <a href="../seriesC3/index.html">فرز المرشحين</a>
-            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
-            <a href="../ProfileC/index.html">ملف الشركة</a>
-        </nav>
+            <a href="#" class="logo">HirePath</a>
 
-        <div class="company-info">
-            <strong id="navCompanyName"></strong>
-            <span>حساب الشركة</span>
+
+            <!-- روابط التنقل (وسط) -->
+            <nav class="nav-links" id="navLinks">
+                <a href="../seriesC1/index.html" class="nav-link ">لوحة التحكم</a>
+                <a href="../seriesC2/index.html" class="nav-link active">الوظائف</a>
+                <a href="../seriesC3/index.html" class="nav-link">فرز المرشحين</a>
+                <a href="../seriesC3/index.html" class="nav-link">المقابلات</a>
+                <a href="../ProfileC/index.html" class="nav-link">ملف الشركة</a>
+            </nav>
+
+            <!-- أزرار الحساب (يسار) -->
+            <div class="nav-actions">
+                <button class="icon-btn" title="الملف الشخصي">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn outline" id="notifBtn" title="الإشعارات">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="company-badge">DigiTech</div>
+            </div>
         </div>
-
     </header>
 
 
-    
-    <main class="dashboard">
+    <!-- Main Content -->
+    <main class="page-shell">
 
-        
+        <!-- Page Heading -->
         <section class="page-heading">
 
             <div>
-                <h1>كل فرص فريقك، تحت السيطرة</h1>
-                <p>تابع أداء الوظائف وطلبات المتقدمين وأدر فرص التوظيف بسهولة.</p>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    مساحة إدارة التوظيف
+                </div>
+
+                <h1>إدارة الوظائف المعلنة</h1>
+
+                <p>متابعة الفرص والكوادر الشابة
+                    المتقدمة
+                </p>
             </div>
 
-            <button class="primary-btn" id="addJobBtn">
-                + نشر وظيفة
+            <button class="primary-button" id="addJobBtn">
+                <span class="plus">＋</span>
+                نشر
             </button>
 
         </section>
 
 
-        <!-- Statistics -->
-        <section class="stats-grid">
+        <!-- Summary Cards -->
+        <section class="summary-row">
 
-            <article class="stat-card">
-                <span>وظائف نشطة</span>
-                <strong>8</strong>
-            </article>
+            <article class="summary-card">
+                <span class="summary-icon purple-bg">▣</span>
 
-            <article class="stat-card">
-                <span>إجمالي المتقدمين</span>
-                <strong>124</strong>
-            </article>
-
-            <article class="stat-card">
-                <span>نطاق رواتب +90%</span>
-                <strong>32</strong>
-            </article>
-
-            <article class="stat-card">
-                <span>متوسط زمن الفرز</span>
-                <strong>4.2 أيام</strong>
-            </article>
-
-        </section>
-
-
-        <!-- Filters -->
-        <section class="filter-bar">
-
-            <div class="filter-info">
-                <span class="filter-count">8 نشطة</span>
-                <span>12 صفحة</span>
-                <span>3 مجموعات</span>
-            </div>
-
-            <div class="filter-actions">
-
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="بحث عن وظيفة أو تخصص..."
-                >
-
-                <select id="statusFilter">
-                    <option value="all">كل الوظائف</option>
-                    <option value="active">نشطة</option>
-                    <option value="paused">متوقفة</option>
-                </select>
-
-            </div>
-
-        </section>
-
-
-        <!-- Jobs -->
-        <section class="jobs-grid" id="jobsGrid">
-
-            <!-- Job 1 -->
-            <article class="job-card" data-status="active">
-
-                <div class="job-top">
-                    <span class="job-status">نشطة</span>
+                <div>
+                    <span class="summary-label">إجمالي الوظائف</span>
+                    <strong id="totalJobs">4</strong>
                 </div>
 
-                <div class="job-info">
-                    <h2>مطور واجهات أمامية</h2>
-                    <p>المنطقة: القاهرة، مصر</p>
-                </div>
-
-                <div class="job-salary">12K – 22K EGP</div>
-
-                <p class="job-skills">React · Next.js</p>
-
-                <div class="job-divider"></div>
-
-                <div class="job-numbers">
-
-                    <div class="number-box">
-                        <strong>48</strong>
-                        <span>متقدم</span>
-                    </div>
-
-                    <div class="number-box suitable">
-                        <strong>16</strong>
-                        <span>تطابق +90%</span>
-                    </div>
-
-                </div>
-
-                <div class="job-actions">
-                    <button class="view-btn">عرض المتقدمين</button>
-                    <button class="edit-btn">تعديل ...</button>
-                </div>
-
+                <span class="summary-note">كل الوظائف</span>
             </article>
 
 
-            <!-- Job 2 -->
-            <article class="job-card" data-status="active">
+            <article class="summary-card">
+                <span class="summary-icon green-bg">✓</span>
 
-                <div class="job-top">
-                    <span class="job-status">نشطة</span>
+                <div>
+                    <span class="summary-label">وظائف نشطة</span>
+                    <strong id="activeJobs">3</strong>
                 </div>
 
-                <div class="job-info">
-                    <h2>محلل بيانات</h2>
-                    <p>المعادي، القاهرة • من المنزل</p>
-                </div>
-
-                <div class="job-salary">14K – 20K EGP</div>
-
-                <p class="job-skills">Python · SQL</p>
-
-                <div class="job-divider"></div>
-
-                <div class="job-numbers">
-
-                    <div class="number-box">
-                        <strong>42</strong>
-                        <span>متقدم</span>
-                    </div>
-
-                    <div class="number-box suitable">
-                        <strong>10</strong>
-                        <span>تطابق +90%</span>
-                    </div>
-
-                </div>
-
-                <div class="job-actions">
-                    <button class="view-btn">عرض المتقدمين</button>
-                    <button class="edit-btn">تعديل ...</button>
-                </div>
-
+                <span class="summary-note positive">تستقبل طلبات</span>
             </article>
 
 
-            <!-- Job 3 -->
-            <article class="job-card" data-status="active">
+            <article class="summary-card">
+                <span class="summary-icon blue-bg">♙</span>
 
-                <div class="job-top">
-                    <span class="job-status">نشطة</span>
+                <div>
+                    <span class="summary-label">إجمالي المتقدمين</span>
+                    <strong>284</strong>
                 </div>
 
-                <div class="job-info">
-                    <h2>مصمم تجربة المستخدم</h2>
-                    <p>القاهرة • من المنزل</p>
+                <span class="summary-note positive">+24 هذا الأسبوع</span>
+            </article>
+
+
+            <article class="summary-card">
+                <span class="summary-icon amber-bg">◷</span>
+
+                <div>
+                    <span class="summary-label">تنتهي قريباً</span>
+                    <strong>1</strong>
                 </div>
 
-                <div class="job-salary">12K – 18K EGP</div>
-
-                <p class="job-skills">Figma · UI/UX</p>
-
-                <div class="job-divider"></div>
-
-                <div class="job-numbers">
-
-                    <div class="number-box">
-                        <strong>34</strong>
-                        <span>متقدم</span>
-                    </div>
-
-                    <div class="number-box suitable">
-                        <strong>6</strong>
-                        <span>تطابق +90%</span>
-                    </div>
-
-                </div>
-
-                <div class="job-actions">
-                    <button class="view-btn">عرض المتقدمين</button>
-                    <button class="edit-btn">تعديل ...</button>
-                </div>
-
+                <span class="summary-note">خلال 7 أيام</span>
             </article>
 
         </section>
 
 
-        <!-- Update Notice -->
-        <section class="update-notice">
+        <!-- Jobs and Sidebar -->
+        <div class="content-layout">
 
-            <div>
-                <strong>آخر تحديث منذ دقيقتين</strong>
-                <p>
-                    إعلاناتك الآن تظهر للباحثين عن عمل، ويمكنك متابعة الأداء
-                    وإدارة طلبات التوظيف بسهولة.
-                </p>
-            </div>
+            <!-- Jobs Area -->
+            <section class="jobs-area">
 
-            <a href="#">إدارة الصلاحيات ←</a>
+                <div class="jobs-toolbar">
 
-        </section>
+                    <div>
+                        <h2>
+                            وظائفك المنشورة
+                            <span class="count-pill" id="visibleCount">4 وظائف</span>
+                        </h2>
+
+                        <p>كل تفاصيل الوظائف في مكان واحد</p>
+                    </div>
+
+                    <label class="sort-control">
+                        <span>ترتيب حسب</span>
+
+                        <select id="sortSelect">
+                            <option value="newest">الأحدث أولاً</option>
+                            <option value="applicants">عدد المتقدمين</option>
+                            <option value="title">اسم الوظيفة</option>
+                        </select>
+                    </label>
+
+                </div>
+
+
+                <!-- Job Cards -->
+                <div class="jobs-grid" id="jobsGrid">
+
+
+                    <!-- Job 1 -->
+                    <article class="job-card" data-title="مصمم تجربة مستخدم UI/UX" data-category="design"
+                        data-status="active" data-applicants="24">
+
+                        <div class="job-card-top">
+                            <span class="status active-status">
+                                <i></i> نشطة
+                            </span>
+
+                            <button class="more-button" data-action="more">⋮</button>
+                        </div>
+
+                        <div class="job-title-row">
+                            <div class="job-icon design-icon">✣</div>
+
+                            <div class="job-title">
+                                <h3>مصمم تجربة مستخدم UI/UX</h3>
+                                <span>تصميم وتجربة المستخدم</span>
+                            </div>
+                        </div>
+
+                        <div class="job-meta">
+                            <span>◷ دوام كامل</span>
+                            <span>⌖ القاهرة، مصر</span>
+                        </div>
+
+                        <div class="tag-row">
+                            <span>Figma</span>
+                            <span>User Research</span>
+                            <span>Design System</span>
+                        </div>
+
+                        <div class="job-divider"></div>
+
+                        <div class="job-card-bottom">
+                            <div class="applicant-number">
+                                <strong>24</strong>
+                                <span>متقدم للوظيفة</span>
+                            </div>
+
+                            <button class="applicants-button" data-action="applicants">
+                                عرض المتقدمين ←
+                            </button>
+                        </div>
+
+                        <div class="card-tools">
+                            <button title="تعديل الوظيفة" data-action="edit">✎</button>
+                            <button title="معاينة الوظيفة" data-action="preview">◉</button>
+                            <button title="إيقاف الوظيفة" data-action="pause">Ⅱ</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Job 2 -->
+                    <article class="job-card" data-title="مطور Frontend React Next.js" data-category="tech"
+                        data-status="active" data-applicants="31">
+
+                        <div class="job-card-top">
+                            <span class="status active-status">
+                                <i></i> نشطة
+                            </span>
+
+                            <button class="more-button" data-action="more">⋮</button>
+                        </div>
+
+                        <div class="job-title-row">
+                            <div class="job-icon frontend-icon">&lt;/&gt;</div>
+
+                            <div class="job-title">
+                                <h3>مطور Frontend (React / Next.js)</h3>
+                                <span>تطوير البرمجيات</span>
+                            </div>
+                        </div>
+
+                        <div class="job-meta">
+                            <span>◷ دوام كامل</span>
+                            <span>⌖ هجين</span>
+                        </div>
+
+                        <div class="tag-row">
+                            <span>React.js</span>
+                            <span>Next.js</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+
+                        <div class="job-divider"></div>
+
+                        <div class="job-card-bottom">
+                            <div class="applicant-number">
+                                <strong>31</strong>
+                                <span>متقدم للوظيفة</span>
+                            </div>
+
+                            <button class="applicants-button" data-action="applicants">
+                                عرض المتقدمين ←
+                            </button>
+                        </div>
+
+                        <div class="card-tools">
+                            <button title="تعديل الوظيفة" data-action="edit">✎</button>
+                            <button title="معاينة الوظيفة" data-action="preview">◉</button>
+                            <button title="إيقاف الوظيفة" data-action="pause">Ⅱ</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Job 3 -->
+                    <article class="job-card" data-title="محلل بيانات وذكاء مؤسسي" data-category="data"
+                        data-status="paused" data-applicants="18">
+
+                        <div class="job-card-top">
+                            <span class="status paused-status">
+                                <i></i> متوقفة مؤقتاً
+                            </span>
+
+                            <button class="more-button" data-action="more">⋮</button>
+                        </div>
+
+                        <div class="job-title-row">
+                            <div class="job-icon data-icon">▥</div>
+
+                            <div class="job-title">
+                                <h3>محلل بيانات وذكاء مؤسسي</h3>
+                                <span>تحليل البيانات</span>
+                            </div>
+                        </div>
+
+                        <div class="job-meta">
+                            <span>◷ دوام كامل</span>
+                            <span>⌖ عن بُعد</span>
+                        </div>
+
+                        <div class="tag-row">
+                            <span>SQL</span>
+                            <span>Power BI</span>
+                            <span>Python</span>
+                        </div>
+
+                        <div class="job-divider"></div>
+
+                        <div class="job-card-bottom">
+                            <div class="applicant-number">
+                                <strong>18</strong>
+                                <span>متقدم للوظيفة</span>
+                            </div>
+
+                            <button class="applicants-button" data-action="applicants">
+                                عرض المتقدمين ←
+                            </button>
+                        </div>
+
+                        <div class="card-tools">
+                            <button title="تعديل الوظيفة" data-action="edit">✎</button>
+                            <button title="معاينة الوظيفة" data-action="preview">◉</button>
+                            <button title="تفعيل الوظيفة" data-action="pause">▶</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Job 4 -->
+                    <article class="job-card" data-title="مهندس نظم خلفية" data-category="tech" data-status="active"
+                        data-applicants="19">
+
+                        <div class="job-card-top">
+                            <span class="status active-status">
+                                <i></i> نشطة
+                            </span>
+
+                            <button class="more-button" data-action="more">⋮</button>
+                        </div>
+
+                        <div class="job-title-row">
+                            <div class="job-icon backend-icon">⌘</div>
+
+                            <div class="job-title">
+                                <h3>مهندس نظم خلفية</h3>
+                                <span>تطوير البرمجيات</span>
+                            </div>
+                        </div>
+
+                        <div class="job-meta">
+                            <span>◷ دوام كامل</span>
+                            <span>⌖ القاهرة، مصر</span>
+                        </div>
+
+                        <div class="tag-row">
+                            <span>Node.js</span>
+                            <span>PostgreSQL</span>
+                            <span>Docker</span>
+                        </div>
+
+                        <div class="job-divider"></div>
+
+                        <div class="job-card-bottom">
+                            <div class="applicant-number">
+                                <strong>19</strong>
+                                <span>متقدم للوظيفة</span>
+                            </div>
+
+                            <button class="applicants-button" data-action="applicants">
+                                عرض المتقدمين ←
+                            </button>
+                        </div>
+
+                        <div class="card-tools">
+                            <button title="تعديل الوظيفة" data-action="edit">✎</button>
+                            <button title="معاينة الوظيفة" data-action="preview">◉</button>
+                            <button title="إيقاف الوظيفة" data-action="pause">Ⅱ</button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <span>⌕</span>
+                    <h3>لا توجد وظائف مطابقة</h3>
+                    <p>جرّب تغيير كلمة البحث أو الفلاتر.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <!-- Filters -->
+                <section class="side-panel filter-panel">
+
+                    <h3>تصفية الوظائف</h3>
+
+                    <label class="search-box">
+                        <span>⌕</span>
+
+                        <input type="search" id="searchInput" placeholder="ابحث عن وظيفة...">
+                    </label>
+
+
+                    <div class="filter-group">
+
+                        <h4>حالة الوظيفة</h4>
+
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="all" checked>
+                            <span>الكل</span>
+                            <small id="allCount">4</small>
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="active">
+                            <span>نشطة</span>
+                            <small>3</small>
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="paused">
+                            <span>متوقفة مؤقتاً</span>
+                            <small>1</small>
+                        </label>
+
+                    </div>
+
+
+                    <div class="filter-group category-group">
+
+                        <h4>مجال الوظيفة</h4>
+
+                        <label class="check-option">
+                            <input type="checkbox" value="tech" class="category-filter">
+                            <span>تكنولوجيا المعلومات</span>
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox" value="design" class="category-filter">
+                            <span>التصميم</span>
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox" value="data" class="category-filter">
+                            <span>تحليل البيانات</span>
+                        </label>
+
+                    </div>
+
+                    <button class="reset-button" id="resetFilters">
+                        إعادة ضبط الفلاتر
+                    </button>
+
+                </section>
+
+
+                <!-- AI Card -->
+                <section class="insight-card">
+
+                    <div class="insight-heading">
+                        <span class="insight-symbol">✦</span>
+
+                        <div>
+                            <span>HirePath AI</span>
+                            <h3>تحليل ذكي للمهارات التنافسية</h3>
+                        </div>
+                    </div>
+
+                    <p>
+                        اكتشف المهارات الأكثر طلباً بين المتقدمين لوظائفك الحالية.
+                    </p>
+
+                    <div class="skill-meter">
+                        <div>
+                            <span>React.js</span>
+                            <strong>86%</strong>
+                        </div>
+                        <span class="meter-track">
+                            <i style="width:86%"></i>
+                        </span>
+                    </div>
+
+                    <div class="skill-meter">
+                        <div>
+                            <span>UI/UX Design</span>
+                            <strong>72%</strong>
+                        </div>
+                        <span class="meter-track">
+                            <i style="width:72%"></i>
+                        </span>
+                    </div>
+
+                    <div class="skill-meter">
+                        <div>
+                            <span>Data Analysis</span>
+                            <strong>64%</strong>
+                        </div>
+                        <span class="meter-track">
+                            <i style="width:64%"></i>
+                        </span>
+                    </div>
+
+                    <button class="insight-button" id="insightBtn">
+                        عرض التقرير الكامل ←
+                    </button>
+
+                </section>
+
+
+                <!-- Tip -->
+                <section class="side-panel tip-panel">
+                    <div class="tip-icon">♧</div>
+
+                    <div>
+                        <h3>نصيحة للتوظيف</h3>
+                        <p>
+                            حدّث وصف الوظيفة بانتظام لجذب مرشحين أكثر توافقاً مع احتياجاتك.
+                        </p>
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
 
     </main>
 
@@ -257,14 +539,50 @@
     <div class="toast" id="toast"></div>
 
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>جميع الحقوق محفوظة — HirePath © 2026</p>
-        <span>معًا نحو فرص أفضل</span>
-    </footer>
+    <!-- Add Job Modal -->
+    <div class="modal-backdrop" id="jobModal" hidden>
+
+        <section class="modal">
+
+            <button class="modal-close" id="closeModal">×</button>
+
+            <div class="modal-icon">＋</div>
+
+            <h2>نشر وظيفة جديدة</h2>
+
+            <p>أضف تفاصيل الوظيفة وسيتم تجهيزها للنشر.</p>
+
+            <form id="jobForm">
+
+                <label>
+                    المسمى الوظيفي
+
+                    <input id="newJobTitle" type="text" placeholder="مثال: مطور واجهات أمامية" required>
+                </label>
+
+                <label>
+                    مجال الوظيفة
+
+                    <select id="newJobCategory">
+                        <option value="tech">تكنولوجيا المعلومات</option>
+                        <option value="design">التصميم</option>
+                        <option value="data">تحليل البيانات</option>
+                    </select>
+                </label>
+
+                <button class="primary-button modal-submit" type="submit">
+                    إضافة الوظيفة
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
 
 
     <script src="script.js"></script>
 
 </body>
+
 </html>

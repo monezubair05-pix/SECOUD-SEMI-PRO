@@ -1,99 +1,80 @@
+var userNameEl = document.getElementById("userName");
+var editBtn = document.getElementById("editName");
+var completeBtn = document.getElementById("completeBtn");
+var logoutBtn = document.getElementById("logoutBtn");
 
-const toast = document.getElementById("toast");
+var matchToggle = document.getElementById("matchToggle");
+var matchText = document.getElementById("matchText");
+var interviewToggle = document.getElementById("interviewToggle");
+var interviewText = document.getElementById("interviewText");
+var langSelect = document.getElementById("langSelect");
 
-const messageInput = document.getElementById("messageInput");
+// صفحة تسجيل الدخول (غيّر المسار لو مختلف عندك)
+var loginPage = "../singin/index.html";
 
-const sendBtn = document.getElementById("sendBtn");
+// ---------- عرض اسم المستخدم ----------
+var savedName = localStorage.getItem("userName");
 
-const editProfileBtn = document.getElementById("editProfileBtn");
-
-const skillsBtn = document.getElementById("skillsBtn");
-
-const searchInput = document.getElementById("searchInput");
-
-
-// Show Notification
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 2500);
-
+if (savedName) {
+  userNameEl.textContent = savedName;
 }
 
+// ---------- تعديل الاسم ----------
+editBtn.addEventListener("click", function () {
+  var newName = prompt("اكتب اسمك الجديد", userNameEl.textContent);
 
-// Send Message
-sendBtn.addEventListener("click", function () {
-
-    const message = messageInput.value.trim();
-
-    if (message === "") {
-
-        showToast("اكتب رسالتك أولاً.");
-
-        messageInput.focus();
-
-        return;
-
-    }
-
-    showToast("تم إرسال رسالتك بنجاح.");
-
-    messageInput.value = "";
-
+  if (newName && newName.trim() !== "") {
+    userNameEl.textContent = newName.trim();
+    localStorage.setItem("userName", newName.trim());
+  }
 });
 
+// ---------- الإشعارات (Toggle) ----------
+function setupToggle(checkbox, textEl, key) {
+  // استرجاع الحالة المحفوظة
+  if (localStorage.getItem(key) === "off") {
+    checkbox.checked = false;
+  }
 
-// Enter to Send
-messageInput.addEventListener("keydown", function (event) {
+  function updateText() {
+    textEl.textContent = checkbox.checked ? "مفعّلة" : "معطّلة";
+  }
 
-    if (event.key === "Enter") {
+  updateText();
 
-        sendBtn.click();
+  checkbox.addEventListener("change", function () {
+    updateText();
+    localStorage.setItem(key, checkbox.checked ? "on" : "off");
+  });
+}
 
-    }
+setupToggle(matchToggle, matchText, "matchAlerts");
+setupToggle(interviewToggle, interviewText, "interviewAlerts");
 
+// ---------- اللغة ----------
+var savedLang = localStorage.getItem("appLang");
+
+if (savedLang) {
+  langSelect.value = savedLang;
+}
+
+langSelect.addEventListener("change", function () {
+  localStorage.setItem("appLang", langSelect.value);
 });
 
-
-// Edit Profile
-editProfileBtn.addEventListener("click", function () {
-
-    showToast("سيتم فتح صفحة تعديل الملف الشخصي قريبًا.");
-
+// ---------- استكمال البيانات ----------
+completeBtn.addEventListener("click", function () {
+  window.location.href = "cv.html";
 });
 
+// ---------- تسجيل الخروج ----------
+logoutBtn.addEventListener("click", function () {
+  var sure = confirm("هل تريد تسجيل الخروج؟");
 
-// Skills Button
-skillsBtn.addEventListener("click", function () {
-
-    showToast("سيتم فتح تقييم المهارات قريبًا.");
-
-});
-
-
-// Search Messages
-searchInput.addEventListener("input", function () {
-
-    const searchValue = this.value.toLowerCase().trim();
-
-    const messageItems = document.querySelectorAll(
-        ".message-item, .message-note"
-    );
-
-    messageItems.forEach(function (item) {
-
-        const itemText = item.innerText.toLowerCase();
-
-        item.style.display =
-            itemText.includes(searchValue) ? "block" : "none";
-
-    });
-
+  if (sure) {
+    localStorage.removeItem("userName");
+    localStorage.removeItem("companyName");
+    localStorage.removeItem("accountType");
+    window.location.href = loginPage;
+  }
 });

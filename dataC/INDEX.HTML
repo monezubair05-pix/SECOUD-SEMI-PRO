@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePath | مراجعة البيانات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="brand">
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo">
+            <span>HirePath</span>
+        </div>
+    </nav>
+
+    <div class="page-container">
+
+
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <div class="header-content">
+                <h2>بيانات شركتك قيد المراجعة</h2>
+                <p>شكراً لانضمامكم إلى منصة HirePath. يقوم فريق الامتثال
+                    وموثوقية الشركاء حالياً بالتحقق من السجل التجاري والبيانات
+                    المؤسسية لضمان بيئة آمنة وموثوقة لطلابنا وخريجينا.
+                </p>
+            </div>
+
+            <div class="time-box">
+                <span>الوقت المتوقع للرد</span>
+                <strong>24 - 48 ساعة عمل</strong>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Verification Steps -->
+            <section class="verification-card">
+
+                <div class="card-title">
+                    <h3>مراحل التدقيق والتحقق</h3>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step completed">
+                    <div class="step-info">
+                        <span class="step-number done">✓</span>
+                        <div>
+                            <h4>تم استلام الطلب وإضافة الحساب</h4>
+                            <p>تم تسجيل بيانات المنشأة بنجاح في قاعدة البيانات الخاصة بنا.</p>
+                        </div>
+                    </div>
+                    <span class="status success">مكتمل</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step active">
+                    <div class="step-info">
+                        <span class="step-number current">2</span>
+                        <div>
+                            <h4>مراجعة السجل التجاري والبيانات الرئيسية</h4>
+                            <p>جاري مراجعة البيانات المدخلة من قبل فريق المراجعة المختص.</p>
+                        </div>
+                    </div>
+                    <span class="status in-progress">مراجعة قيد التنفيذ</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step">
+                    <div class="step-info">
+                        <span class="step-number">3</span>
+                        <div>
+                            <h4>التواصل والتحقق من الهوية المؤسسية</h4>
+                            <p>مطابقة بيانات الشركة والتأكد من صحة بيانات التواصل الرسمية.</p>
+                        </div>
+                    </div>
+                    <span class="status waiting">في الانتظار</span>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step">
+                    <div class="step-info">
+                        <span class="step-number">4</span>
+                        <div>
+                            <h4>تفعيل الحساب وإطلاق الشواغر</h4>
+                            <p>يتم إخطار الشركة بقرار المراجعة وتفعيل صلاحيات الحساب.</p>
+                        </div>
+                    </div>
+                    <span class="status waiting">في الانتظار</span>
+                </div>
+
+            </section>
+
+            <!-- Company Information -->
+            <section class="company-card">
+
+                <div class="card-title">
+                    <h3>ملخص بيانات المنشأة المقدمة</h3>
+                    <a href="../Create a new account/index.html">تعديل</a>
+                </div>
+
+                <div class="info-item">
+                    <span>اسم الشركة</span>
+                    <strong id="displayCompanyName"></strong>
+                </div>
+
+                <div class="info-item">
+                    <span>رقم السجل التجاري</span>
+                    <strong id="displayRegister"></strong>
+                </div>
+
+                <div class="info-item">
+                    <span>البريد الإلكتروني الرسمي</span>
+                    <strong id="displayEmail"></strong>
+                </div>
+
+                <div class="info-item">
+                    <span>حالة التحقق الحالية</span>
+                    <strong class="verified-text">قيد مراجعة البيانات والمحتوى</strong>
+                </div>
+
+                <button class="edit-btn">تحديث بيانات الطلب</button>
+
+                <button class="support-btn">تواصل مع فريق الدعم والمساعدة</button>
+
+                <a href="../singin/index.html" class="logout-link">تسجيل الخروج والعودة لاحقًا</a>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>ملاحظة هامة: يمكنك متابعة حالة الطلب في أي وقت من خلال لوحة التحكم.</p>
+            <div class="footer-links">
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">شروط الاستخدام</a>
+            </div>
+        </footer>
+
+    </div>
+    <script src="./scritp.js"></script>
+</body>
+
+
+</html>

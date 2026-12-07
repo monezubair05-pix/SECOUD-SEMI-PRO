@@ -1,71 +1,69 @@
+var uploadBtn = document.getElementById("uploadBtn");
+var cvFile = document.getElementById("cvFile");
+var fileNameEl = document.getElementById("fileName");
+var fileInfo = document.getElementById("fileInfo");
+var shareBtn = document.getElementById("shareBtn");
+var nextBtn = document.getElementById("nextBtn");
+var userNameEl = document.getElementById("userName");
 
-const toast = document.getElementById("toast");
+// ---------- عرض اسم المستخدم ----------
+var savedName = localStorage.getItem("userName");
 
-const searchInput = document.getElementById("searchInput");
-
-const experienceItems = document.querySelectorAll(
-    ".experience-item, .education-item"
-);
-
-const shareBtn = document.getElementById("shareBtn");
-
-const downloadBtn = document.getElementById("downloadBtn");
-
-
-// Show Notification
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 2500);
-
+if (savedName) {
+  userNameEl.textContent = savedName;
 }
 
+// ---------- لو رفع ملف قبل كده ----------
+var savedFile = localStorage.getItem("cvFileName");
 
-// Search in Profile
-searchInput.addEventListener("input", function () {
+if (savedFile) {
+  fileNameEl.textContent = savedFile;
+  fileInfo.textContent = "تم الرفع سابقاً";
+}
 
-    const searchValue = this.value.toLowerCase().trim();
-
-    experienceItems.forEach(function (item) {
-
-        const itemText = item.innerText.toLowerCase();
-
-        item.style.display =
-            itemText.includes(searchValue) ? "block" : "none";
-
-    });
-
+// ---------- رفع السيرة الذاتية PDF ----------
+uploadBtn.addEventListener("click", function () {
+  cvFile.click();   // يفتح نافذة اختيار الملف
 });
 
+cvFile.addEventListener("change", function () {
+  var file = cvFile.files[0];
 
-// Share Profile
-shareBtn.addEventListener("click", async function () {
+  if (!file) {
+    return;
+  }
 
-    try {
+  // لازم يكون PDF
+  if (file.type !== "application/pdf") {
+    alert("من فضلك اختر ملف PDF فقط");
+    cvFile.value = "";
+    return;
+  }
 
-        await navigator.clipboard.writeText(window.location.href);
+  // الحد الأقصى 5 ميجا
+  var sizeInMB = file.size / (1024 * 1024);
 
-        showToast("تم نسخ رابط الملف المهني بنجاح.");
+  if (sizeInMB > 5) {
+    alert("حجم الملف كبير، الحد الأقصى 5 ميجا");
+    cvFile.value = "";
+    return;
+  }
 
-    } catch (error) {
+  // عرض اسم الملف وحجمه
+  fileNameEl.textContent = file.name;
+  fileInfo.textContent = "تم الرفع الآن • " + sizeInMB.toFixed(2) + " ميجا";
 
-        showToast("تعذر نسخ الرابط. انسخي الرابط من شريط العنوان.");
-
-    }
-
+  // حفظ اسم الملف
+  localStorage.setItem("cvFileName", file.name);
 });
 
+// ---------- مشاركة الرابط ----------
+shareBtn.addEventListener("click", function () {
+  navigator.clipboard.writeText(window.location.href);
+  alert("تم نسخ الرابط");
+});
 
-// Download CV as PDF
-downloadBtn.addEventListener("click", function () {
-
-    window.print();
-
+// ---------- ابدأ تقييم Next.js ----------
+nextBtn.addEventListener("click", function () {
+  alert("هيبدأ تقييم Next.js");
 });

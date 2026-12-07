@@ -6,313 +6,383 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HirePath | فرز المرشحين</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <!-- Navbar -->
     <header class="navbar">
+        <div class="container nav-content">
 
-        <div class="brand">
-            <h3>HirePath</h3>
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
+
+            <a href="#" class="logo">HirePath</a>
+
+
+            <!-- روابط التنقل (وسط) -->
+            <nav class="nav-links" id="navLinks">
+                <a href="../seriesC1/index.html" class="nav-link ">لوحة التحكم</a>
+                <a href="../seriesC2/index.html" class="nav-link ">الوظائف</a>
+                <a href="../seriesC3/index.html" class="nav-link active">فرز المرشحين</a>
+                <a href="../interviewC4/INDEX.HTML" class="nav-link">المقابلات</a>
+                <a href="../ProfileC/index.html" class="nav-link">ملف الشركة</a>
+            </nav>
+
+            <!-- أزرار الحساب (يسار) -->
+            <div class="nav-actions">
+                <button class="icon-btn" title="الملف الشخصي">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn outline" id="notifBtn" title="الإشعارات">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="company-badge">DigiTech</div>
+            </div>
         </div>
-
-        <nav class="nav-links">
-            <a href="../seriesC1/index.html">لوحة التحكم</a>
-            <a href="../seriesC2/index.html">الوظائف</a>
-            <a href="../seriesC3/index.html" class="active">فرز المرشحين</a>
-            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
-            <a href="../ProfileC/index.html">ملف الشركة</a>
-        </nav>
-
-        <div class="company-info">
-            <strong id="navCompanyName"></strong>
-            <small>● حساب شركه</small>
-        </div>
-
     </header>
 
+<div class="app-shell">
+
+    
 
     <!-- Main Content -->
-    <main class="main-container">
+    <main class="page">
 
-        <section class="page-header">
-
-            <div>
-                <h1>من بين الطلبات، اكتشف الأنسب</h1>
-                <p>المرشحين الأكثر توافقًا مع احتياجات شركتك</p>
-            </div>
-
-            <button class="export-btn" id="exportBtn">
-                تصدير القائمة
-            </button>
-
-        </section>
-
-
-        <!-- Summary -->
-        <section class="summary-bar">
+        <div class="page-heading">
 
             <div>
-                <strong>48</strong> طلبًا تم تحليلها
-                <span>•</span>
-                <strong>16</strong> مرشحًا يتطابق معك بنسبة 90% فأكثر
+                <p class="eyebrow">
+                    مساحة التوظيف <span>/</span> المرشحين
+                </p>
+
+                <h1>فرز المرشحين بالذكاء الاصطناعي</h1>
+
+                <p class="subtitle">
+                    اكتشف أفضل المواهب المناسبة للوظيفة بكل سهولة
+                </p>
             </div>
 
-            <small>معيار منصة HirePath للفرز الذكي</small>
+            <div class="heading-meta">
+                <span class="live-dot"></span>
+                38 مرشح متاح
+            </div>
 
-        </section>
+        </div>
 
 
-        <section class="content-layout">
+        <div class="dashboard-layout">
 
-            <!-- Candidates -->
-            <div class="candidates-section">
+            <!-- Candidates Section -->
+            <section class="candidate-section">
 
-                <div class="candidates-grid" id="candidatesGrid">
+                <div class="list-toolbar">
+
+                    <div>
+                        <h2>أفضل المرشحين</h2>
+                        <p>تم ترتيب المرشحين حسب نسبة التوافق مع متطلبات الوظيفة</p>
+                    </div>
+
+                    <label class="search-box">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="search"
+                            id="candidateSearch"
+                            placeholder="ابحث عن مرشح..."
+                        >
+                    </label>
+
+                </div>
+
+
+                <div class="candidate-list" id="candidateList">
 
                     <!-- Candidate 1 -->
                     <article class="candidate-card"
-                        data-name="أحمد علي"
-                        data-match="95"
-                        data-location="القاهرة"
-                        data-skills="React Next.js TypeScript">
+                        data-name="عمر خالد الشريف"
+                        data-skills="react javascript typescript nextjs frontend">
 
-                        <div class="candidate-top">
-                            <div>
-                                <h3>أحمد علي</h3>
-                                <p>القاهرة • حديث التخرج</p>
+                        <div class="score score-high">
+                            <strong>95%</strong>
+                            <span>نسبة التوافق</span>
+                            <small>مطابقة عالية</small>
+                        </div>
+
+                        <div class="candidate-main">
+
+                            <div class="candidate-identity">
+
+                                <img src="https://i.pravatar.cc/100?img=12"
+                                    alt="عمر خالد الشريف">
+
+                                <div>
+                                    <h3>عمر خالد الشريف</h3>
+                                    <p>مطور واجهات أمامية <span>•</span> خبرة 4 سنوات</p>
+                                </div>
+
+                                <span class="match-label">أفضل تطابق</span>
+
                             </div>
 
-                            <span class="match-badge">95% تطابق</span>
+                            <p class="candidate-summary">
+                                يمتلك خبرة قوية في بناء واجهات ويب سريعة وتفاعلية،
+                                مع اهتمام واضح بتجربة المستخدم وجودة الكود.
+                            </p>
+
+                            <div class="skills">
+                                <span>React</span>
+                                <span>JavaScript</span>
+                                <span>TypeScript</span>
+                                <span>Next.js</span>
+                            </div>
+
+                            <div class="card-footer">
+
+                                <span class="location">القاهرة، مصر</span>
+
+                                <div class="card-actions">
+                                    <button class="secondary-btn details-btn">
+                                        عرض السيرة الذاتية
+                                    </button>
+
+                                    <button class="primary-btn interview-btn">
+                                        دعوة للمقابلة
+                                    </button>
+
+                                    <button class="more-btn">•••</button>
+                                </div>
+
+                            </div>
                         </div>
-
-                        <div class="skills">
-                            React · Next.js · TypeScript
-                        </div>
-
-                        <div class="ats">
-                            <span>ATS 88%</span>
-                        </div>
-
-                        <p class="candidate-note">
-                            <span>✓</span> تقييم تقني ممتاز – مناسب للوظيفة
-                        </p>
-
-                        <div class="card-actions">
-                            <button class="invite-btn">دعوة للمقابلة</button>
-                            <button class="view-btn">عرض الملف ←</button>
-                        </div>
-
                     </article>
 
 
                     <!-- Candidate 2 -->
                     <article class="candidate-card"
-                        data-name="سارة محمد"
-                        data-match="92"
-                        data-location="القاهرة"
-                        data-skills="React TypeScript CSS">
+                        data-name="مريم حسن السيد"
+                        data-skills="react redux state management ui ux">
 
-                        <div class="candidate-top">
-                            <div>
-                                <h3>سارة محمد</h3>
-                                <p>القاهرة • خريجة • خبرة سنة</p>
+                        <div class="score score-high">
+                            <strong>91%</strong>
+                            <span>نسبة التوافق</span>
+                            <small>مطابقة عالية</small>
+                        </div>
+
+                        <div class="candidate-main">
+
+                            <div class="candidate-identity">
+
+                                <img src="https://i.pravatar.cc/100?img=47"
+                                    alt="مريم حسن السيد">
+
+                                <div>
+                                    <h3>مريم حسن السيد</h3>
+                                    <p>مطور واجهات أمامية <span>•</span> خبرة 3 سنوات</p>
+                                </div>
+
                             </div>
 
-                            <span class="match-badge">92% تطابق</span>
+                            <p class="candidate-summary">
+                                خبرة في تطوير تطبيقات تفاعلية والعمل ضمن فرق
+                                متعددة التخصصات، مع معرفة جيدة بتحسين الأداء.
+                            </p>
+
+                            <div class="skills">
+                                <span>React</span>
+                                <span>Redux Toolkit</span>
+                                <span>State Management</span>
+                                <span>UI/UX Principles</span>
+                            </div>
+
+                            <div class="card-footer">
+
+                                <span class="location">الإسكندرية، مصر</span>
+
+                                <div class="card-actions">
+                                    <button class="secondary-btn details-btn">
+                                        عرض السيرة الذاتية
+                                    </button>
+
+                                    <button class="primary-btn interview-btn">
+                                        دعوة للمقابلة
+                                    </button>
+
+                                    <button class="more-btn">•••</button>
+                                </div>
+
+                            </div>
                         </div>
-
-                        <div class="skills">
-                            React · TypeScript · CSS
-                        </div>
-
-                        <div class="ats">
-                            <span>ATS 91%</span>
-                        </div>
-
-                        <p class="candidate-note">
-                            <span>✓</span> تقييم تقني ممتاز
-                        </p>
-
-                        <div class="card-actions">
-                            <button class="invite-btn">دعوة للمقابلة</button>
-                            <button class="view-btn">عرض الملف ←</button>
-                        </div>
-
                     </article>
 
 
                     <!-- Candidate 3 -->
                     <article class="candidate-card"
-                        data-name="عمر حسن"
-                        data-match="89"
-                        data-location="الجيزة"
-                        data-skills="React JavaScript Git">
+                        data-name="كريم عبد الرحمن"
+                        data-skills="html css javascript responsive design">
 
-                        <div class="candidate-top">
-                            <div>
-                                <h3>عمر حسن</h3>
-                                <p>الجيزة • حديث التخرج</p>
+                        <div class="score score-mid">
+                            <strong>87%</strong>
+                            <span>نسبة التوافق</span>
+                            <small>مطابقة جيدة</small>
+                        </div>
+
+                        <div class="candidate-main">
+
+                            <div class="candidate-identity">
+
+                                <img src="https://i.pravatar.cc/100?img=14"
+                                    alt="كريم عبد الرحمن">
+
+                                <div>
+                                    <h3>كريم عبد الرحمن</h3>
+                                    <p>مطور واجهات أمامية <span>•</span> خبرة سنتين</p>
+                                </div>
+
                             </div>
 
-                            <span class="match-badge">89% تطابق</span>
-                        </div>
+                            <p class="candidate-summary">
+                                يمتلك أساسيات قوية في تصميم صفحات متجاوبة
+                                وتحويل التصاميم إلى واجهات دقيقة ومتناسقة.
+                            </p>
 
-                        <div class="skills">
-                            React · JavaScript · Git
-                        </div>
-
-                        <div class="ats">
-                            <span>ATS 95%</span>
-                        </div>
-
-                        <p class="candidate-note warning">
-                            يحتاج إلى تطوير مهارة Next.js
-                        </p>
-
-                        <div class="card-actions">
-                            <button class="invite-btn">دعوة للمقابلة</button>
-                            <button class="view-btn">عرض الملف ←</button>
-                        </div>
-
-                    </article>
-
-
-                    <!-- Candidate 4 -->
-                    <article class="candidate-card"
-                        data-name="مريم خالد"
-                        data-match="85"
-                        data-location="الإسكندرية"
-                        data-skills="React Figma HTML">
-
-                        <div class="candidate-top">
-                            <div>
-                                <h3>مريم خالد</h3>
-                                <p>الإسكندرية • حديثة التخرج</p>
+                            <div class="skills">
+                                <span>HTML5 / CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Responsive Design</span>
                             </div>
 
-                            <span class="match-badge">85% تطابق</span>
+                            <div class="card-footer">
+
+                                <span class="location">الجيزة، مصر</span>
+
+                                <div class="card-actions">
+                                    <button class="secondary-btn details-btn">
+                                        عرض السيرة الذاتية
+                                    </button>
+
+                                    <button class="primary-btn interview-btn">
+                                        دعوة للمقابلة
+                                    </button>
+
+                                    <button class="more-btn">•••</button>
+                                </div>
+
+                            </div>
                         </div>
-
-                        <div class="skills">
-                            React · Figma · HTML
-                        </div>
-
-                        <div class="ats">
-                            <span>ATS 86%</span>
-                        </div>
-
-                        <p class="candidate-note">
-                            <span>✓</span> تقييم تقني ممتاز
-                        </p>
-
-                        <div class="card-actions">
-                            <button class="invite-btn">دعوة للمقابلة</button>
-                            <button class="view-btn">عرض الملف ←</button>
-                        </div>
-
                     </article>
 
                 </div>
 
-                <p class="empty-message" id="emptyMessage">
-                    لا يوجد مرشحون يطابقون معايير البحث.
+                <p class="empty-state" id="emptyState" hidden>
+                    لا توجد نتائج مطابقة لبحثك.
                 </p>
 
-            </div>
+            </section>
 
 
-            <!-- Filters -->
-            <aside class="filter-sidebar">
+            <!-- Sidebar -->
+            <aside class="job-panel">
 
-                <h3>الفلاتر</h3>
-                <button class="reset-btn" id="resetBtn">إعادة ضبط</button>
+                <div class="panel-heading">
 
-                <div class="filter-group">
+                    <div class="briefcase-icon">▣</div>
 
-                    <label for="matchRange">نسبة التطابق</label>
-
-                    <div class="range-values">
-                        <span id="rangeValue">70%</span>
-                        <span>100%</span>
+                    <div>
+                        <h2>نظام الفرز والترشيح التلقائي</h2>
+                        <p>ملخص الوظيفة الحالية</p>
                     </div>
 
-                    <input
-                        type="range"
-                        id="matchRange"
-                        min="70"
-                        max="100"
-                        value="70"
-                    >
+                </div>
+
+
+                <div class="job-info">
+
+                    <span class="job-status">
+                        <i></i>
+                        نشطة الآن
+                    </span>
+
+                    <h3>مطور (React) Frontend</h3>
+
+                    <p>
+                        نبحث عن مطور واجهات أمامية للانضمام إلى فريقنا
+                        وبناء تجارب رقمية مميزة.
+                    </p>
 
                 </div>
 
 
-                <div class="filter-group">
+                <div class="progress-block">
 
-                    <label for="locationFilter">الموقع</label>
+                    <div class="progress-label">
+                        <span>نسبة اكتمال الفرز</span>
+                        <strong>76%</strong>
+                    </div>
 
-                    <select id="locationFilter">
-                        <option value="all">كل المواقع</option>
-                        <option value="القاهرة">القاهرة</option>
-                        <option value="الجيزة">الجيزة</option>
-                        <option value="الإسكندرية">الإسكندرية</option>
-                    </select>
-
-                </div>
-
-
-                <div class="filter-group">
-
-                    <label>المهارات الأساسية</label>
-
-                    <label class="check-option">
-                        <input type="checkbox" value="React" class="skill-filter">
-                        React
-                    </label>
-
-                    <label class="check-option">
-                        <input type="checkbox" value="Next.js" class="skill-filter">
-                        Next.js
-                    </label>
-
-                    <label class="check-option">
-                        <input type="checkbox" value="TypeScript" class="skill-filter">
-                        TypeScript
-                    </label>
+                    <div class="progress-track">
+                        <span style="width: 76%"></span>
+                    </div>
 
                 </div>
 
 
-                <div class="filter-group">
+                <div class="stats">
 
-                    <label class="check-option">
-                        <input type="checkbox" id="freshOnly">
-                        خريجون حديثًا فقط
-                    </label>
+                    <div class="stat-row">
+                        <span>إجمالي المرشحين</span>
+                        <strong>38</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>تمت مراجعتهم</span>
+                        <strong>8</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>مطابقة للمتطلبات</span>
+                        <strong>6</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>قيد المراجعة</span>
+                        <strong>12</strong>
+                    </div>
 
                 </div>
 
 
-                <button class="apply-btn" id="applyBtn">
-                    تطبيق الفلاتر
-                </button>
+                <div class="panel-bottom">
+
+                    <span>آخر تحديث: اليوم، 10:45 ص</span>
+
+                    <button id="refreshBtn" class="refresh-btn">
+                        تحديث النتائج ↻
+                    </button>
+
+                </div>
 
             </aside>
 
-        </section>
+        </div>
 
     </main>
 
-
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
+</div>
 
 
-    <script src="script.js"></script>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
 
 </body>
 </html>

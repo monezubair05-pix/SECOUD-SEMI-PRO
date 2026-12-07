@@ -1,230 +1,158 @@
 
-const candidates = document.querySelectorAll(".candidate-card");
+const searchInput = document.getElementById("candidateSearch");
 
-const matchRange = document.getElementById("matchRange");
-const rangeValue = document.getElementById("rangeValue");
+const candidateCards = [
+    ...document.querySelectorAll(".candidate-card")
+];
 
-const locationFilter = document.getElementById("locationFilter");
-
-const skillFilters = document.querySelectorAll(".skill-filter");
-
-const freshOnly = document.getElementById("freshOnly");
-
-const applyBtn = document.getElementById("applyBtn");
-const resetBtn = document.getElementById("resetBtn");
-
-const emptyMessage = document.getElementById("emptyMessage");
+const emptyState = document.getElementById("emptyState");
 
 const toast = document.getElementById("toast");
 
+const menuToggle = document.querySelector(".menu-toggle");
 
-// Toast Message
+const nav = document.querySelector(".main-nav");
+
+let toastTimer;
+
+
+// Show Notification
 function showToast(message) {
 
     toast.textContent = message;
 
     toast.classList.add("show");
 
-    setTimeout(function () {
+    clearTimeout(toastTimer);
 
+    toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-
-    }, 2500);
+    }, 2600);
 
 }
 
 
-// Update Range Value
-matchRange.addEventListener("input", function () {
+// Search Candidates
+searchInput.addEventListener("input", (event) => {
 
-    rangeValue.textContent = this.value + "%";
-
-});
-
-
-// Apply Filters
-function filterCandidates() {
-
-    const minimumMatch = Number(matchRange.value);
-
-    const selectedLocation = locationFilter.value;
-
-    const selectedSkills = [];
-
-    skillFilters.forEach(function (checkbox) {
-
-        if (checkbox.checked) {
-
-            selectedSkills.push(checkbox.value);
-
-        }
-
-    });
+    const query = event.target.value.trim().toLocaleLowerCase("ar");
 
     let visibleCount = 0;
 
-    candidates.forEach(function (candidate) {
+    candidateCards.forEach((card) => {
 
-        const match = Number(candidate.dataset.match);
+        const searchableText =
+            `${card.dataset.name} ${card.dataset.skills}`.toLocaleLowerCase("ar");
 
-        const location = candidate.dataset.location;
+        const matches = searchableText.includes(query);
 
-        const skills = candidate.dataset.skills.split(" ");
+        card.hidden = !matches;
 
-        const isNewGraduate =
-            candidate.querySelector(".candidate-top p").textContent.includes("حديث");
+        if (matches) {
+            visibleCount++;
+        }
 
-        const matchesScore = match >= minimumMatch;
+    });
 
-        const matchesLocation =
-            selectedLocation === "all" ||
-            location === selectedLocation;
+    emptyState.hidden = visibleCount !== 0;
 
-        const matchesSkills = selectedSkills.every(function (skill) {
+});
 
-            return skills.includes(skill);
 
+// Interview Button
+document.querySelectorAll(".interview-btn").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const candidateName =
+            button.closest(".candidate-card").dataset.name;
+
+        showToast(`تم تجهيز دعوة مقابلة لـ ${candidateName}`);
+
+    });
+
+});
+
+
+// CV Button
+document.querySelectorAll(".details-btn").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const candidateName =
+            button.closest(".candidate-card").dataset.name;
+
+        showToast(`سيتم فتح السيرة الذاتية لـ ${candidateName}`);
+
+    });
+
+});
+
+
+// More Options Button
+document.querySelectorAll(".more-btn").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const candidateName =
+            button.closest(".candidate-card").dataset.name;
+
+        showToast(`المزيد من الخيارات: ${candidateName}`);
+
+    });
+
+});
+
+
+// Refresh Results
+document.getElementById("refreshBtn").addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    candidateCards.forEach((card) => {
+        card.hidden = false;
+    });
+
+    emptyState.hidden = true;
+
+    showToast("تم تحديث قائمة المرشحين");
+
+});
+
+
+// Mobile Menu
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = nav.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+
+});
+
+
+// Navbar Links
+document.querySelectorAll(".main-nav a").forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        event.preventDefault();
+
+        document.querySelectorAll(".main-nav a").forEach((item) => {
+            item.classList.remove("active");
         });
 
-        const matchesGraduate =
-            !freshOnly.checked || isNewGraduate;
+        link.classList.add("active");
 
-        const isVisible =
-            matchesScore &&
-            matchesLocation &&
-            matchesSkills &&
-            matchesGraduate;
+        nav.classList.remove("open");
 
-        candidate.style.display = isVisible ? "block" : "none";
+        menuToggle.setAttribute("aria-expanded", "false");
 
-        if (isVisible) {
-
-            visibleCount++;
-
-        }
-
-    });
-
-    emptyMessage.style.display =
-        visibleCount === 0 ? "block" : "none";
-
-    showToast("تم تحديث قائمة المرشحين.");
-
-}
-
-
-// Apply Button
-applyBtn.addEventListener("click", filterCandidates);
-
-
-// Reset Filters
-resetBtn.addEventListener("click", function () {
-
-    matchRange.value = 70;
-
-    rangeValue.textContent = "70%";
-
-    locationFilter.value = "all";
-
-    skillFilters.forEach(function (checkbox) {
-
-        checkbox.checked = false;
-
-    });
-
-    freshOnly.checked = false;
-
-    filterCandidates();
-
-});
-
-
-// Invite Candidate
-document.querySelectorAll(".invite-btn").forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        const candidateName =
-            this.closest(".candidate-card")
-                .querySelector("h3").textContent;
-
-        showToast("تم إرسال دعوة مقابلة تجريبية إلى " + candidateName);
+        menuToggle.textContent = "☰";
 
     });
 
 });
 
 
-// View Candidate Profile
-document.querySelectorAll(".view-btn").forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        const candidateName =
-            this.closest(".candidate-card")
-                .querySelector("h3").textContent;
-
-        showToast("سيتم فتح الملف الشخصي لـ " + candidateName);
-
-    });
-
-});
-
-
-// Export Candidates
-document.getElementById("exportBtn").addEventListener("click", function () {
-
-    const visibleCandidates = [];
-
-    candidates.forEach(function (candidate) {
-
-        if (candidate.style.display !== "none") {
-
-            const name = candidate.dataset.name;
-
-            const match = candidate.dataset.match;
-
-            visibleCandidates.push(name + " - " + match + "%");
-
-        }
-
-    });
-
-    if (visibleCandidates.length === 0) {
-
-        showToast("لا يوجد مرشحون لتصديرهم.");
-
-        return;
-
-    }
-
-    const fileContent = "\uFEFF" + "اسم المرشح,نسبة التطابق\n" +
-        visibleCandidates.join("\n");
-
-    const file = new Blob([fileContent], {
-        type: "text/csv;charset=utf-8;"
-    });
-
-    const link = document.createElement("a");
-
-    link.href = URL.createObjectURL(file);
-
-    link.download = "HirePath-Candidates.csv";
-
-    link.click();
-
-    URL.revokeObjectURL(link.href);
-
-    showToast("تم تصدير قائمة المرشحين.");
-
-});
-
-
-// Company Name
-const savedCompanyName = localStorage.getItem("companyName");
-
-if (savedCompanyName) {
-
-    document.getElementById("navCompanyName").textContent = savedCompanyName;
-
-}

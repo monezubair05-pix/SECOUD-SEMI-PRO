@@ -15,26 +15,41 @@
 
 <body>
 
-    <!-- Navbar -->
     <header class="navbar">
+        <div class="container nav-content">
 
-        <div class="logo">
-            <h2>HirePath</h2>
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
+
+            <a href="#" class="logo">HirePath</a>
+
+
+            <!-- روابط التنقل (وسط) -->
+            <nav class="nav-links" id="navLinks">
+                <a href="../seriesC1/index.html" class="nav-link ">لوحة التحكم</a>
+                <a href="../seriesC2/index.html" class="nav-link ">الوظائف</a>
+                <a href="../seriesC3/index.html" class="nav-link">فرز المرشحين</a>
+                <a href="../interviewC4/INDEX.HTML" class="nav-link active">المقابلات</a>
+                <a href="../ProfileC/index.html" class="nav-link">ملف الشركة</a>
+            </nav>
+
+            <!-- أزرار الحساب (يسار) -->
+            <div class="nav-actions">
+                <button class="icon-btn" title="الملف الشخصي">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn outline" id="notifBtn" title="الإشعارات">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="company-badge">DigiTech</div>
+            </div>
         </div>
-
-        <nav class="nav-links">
-            <a href="../seriesC1/index.html">لوحة التحكم</a>
-            <a href="../seriesC2/index.html">الوظائف</a>
-            <a href="../seriesC3/index.html">فرز المرشحين</a>
-            <a href="../interviewC4/INDEX.HTML">المقابلات</a>
-            <a href="../ProfileC/index.html" class="active">ملف الشركة</a>
-        </nav>
-
-        <div class="company-info">
-            <strong id="navCompanyName"></strong>
-            <small>● الملف التجاري</small>
-        </div>
-
     </header>
 
 

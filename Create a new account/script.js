@@ -9,9 +9,8 @@ const formMessage = document.getElementById("formMessage");
 
 let accountType = "company";
 
-// Fields for Company and Student
+// Company and Student Fields
 const fields = {
-
     company: `
         <div class="field">
             <label for="companyName">اسم الشركة</label>
@@ -94,25 +93,20 @@ const fields = {
                    placeholder="مثال: نظم المعلومات" required>
         </div>
     `
-
 };
 
 
-// Change fields depending on account type
+// Change account fields
 function renderFields(type) {
-
     accountType = type;
 
     formFields.innerHTML = fields[type];
 
     accountTabs.forEach((tab) => {
-
         const isActive = tab.dataset.type === type;
 
         tab.classList.toggle("active", isActive);
-
         tab.setAttribute("aria-selected", String(isActive));
-
     });
 
     submitText.textContent = type === "company"
@@ -125,27 +119,20 @@ function renderFields(type) {
     registerForm.reset();
 
     passwordInput.type = "password";
-
     togglePassword.setAttribute("aria-label", "إظهار كلمة المرور");
-
 }
 
 
 // Account Type Buttons
 accountTabs.forEach((tab) => {
-
     tab.addEventListener("click", () => {
-
         renderFields(tab.dataset.type);
-
     });
-
 });
 
 
 // Show / Hide Password
 togglePassword.addEventListener("click", () => {
-
     const isHidden = passwordInput.type === "password";
 
     passwordInput.type = isHidden ? "text" : "password";
@@ -154,64 +141,61 @@ togglePassword.addEventListener("click", () => {
         "aria-label",
         isHidden ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
     );
-
 });
 
 
 // Register Form
 registerForm.addEventListener("submit", (event) => {
-
     event.preventDefault();
 
     formMessage.textContent = "";
     formMessage.className = "form-message";
 
-    // Check required fields
+    // Validate fields
     if (!registerForm.checkValidity()) {
-
         registerForm.reportValidity();
-
         return;
-
     }
 
-    // Check password length
+    // Validate password
     if (passwordInput.value.trim().length < 8) {
-
         formMessage.textContent =
             "كلمة المرور يجب أن تكون 8 أحرف على الأقل.";
 
         formMessage.classList.add("error");
-
         passwordInput.focus();
-
         return;
-
     }
 
-    // Check terms
+    // Validate terms
     const termsAccepted = document.getElementById("terms").checked;
 
     if (!termsAccepted) {
-
         formMessage.textContent =
             "يجب الموافقة على الشروط والأحكام أولاً.";
 
         formMessage.classList.add("error");
-
         return;
-
     }
 
     // Save account type
     localStorage.setItem("accountType", accountType);
 
-    // Save company or student name
+    // Save company data
     if (accountType === "company") {
 
-        const companyName = document.getElementById("companyName").value.trim();
+        const companyData = {
+            companyName: document.getElementById("companyName").value.trim(),
+            email: document.getElementById("companyEmail").value.trim(),
+            commercialRegister: document.getElementById("commercialRegister").value.trim(),
+            sector: document.getElementById("sector").value,
+            headquarters: document.getElementById("headquarters").value
+        };
 
-        localStorage.setItem("companyName", companyName);
+        localStorage.setItem("companyData", JSON.stringify(companyData));
+
+        // Go to company review page
+        window.location.href = "../dataC/INDEX.HTML";
 
     } else {
 
@@ -220,31 +204,8 @@ registerForm.addEventListener("submit", (event) => {
         localStorage.setItem("userName", studentName);
 
     }
-
-    // Save form data for demo
-    const formData = Object.fromEntries(
-        new FormData(registerForm).entries()
-    );
-
-    console.log("Account type:", accountType);
-    console.log("Form data:", formData);
-
-    // Navigate after successful validation
-    if (accountType === "company") {
-
-        window.location.href = "../seriesC1/index.html";
-
-    } else {
-
-        window.location.href = "../seriesS1/index.html";
-
-    }
-
 });
 
 
-// Start with the selected account type
-const savedAccountType = localStorage.getItem("accountType");
-
-renderFields(savedAccountType === "company" ? "company" : "student");
-
+// Start with company account
+renderFields("company");

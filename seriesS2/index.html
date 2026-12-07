@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -8,8 +7,8 @@
 
     <title>HirePath | الوظائف</title>
 
-    <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
@@ -17,320 +16,210 @@
 
     <!-- Navbar -->
     <header class="navbar">
+        <div class="div">
+            <img src="../شعار H للتعليم والنمو.png" alt="HirePath Logo" width="40px" height="40px">
 
-        <a href="#" class="logo">HirePath</a>
+            <a href="#" class="logo">HirePath</a>
+
+        </div>
 
         <nav class="nav-links">
             <a href="../seriesS1/index.html">الرئيسية</a>
             <a href="../seriesS2/index.html" class="active">الوظائف</a>
-            <a href="../seriesS3/INDEX.HTML">طالب</a>
+            <a href="../seriesS3/INDEX.HTML">طالباتي</a>
             <a href="../seriesS4/index.html">السيرة والتقييمات</a>
             <a href="../seriesS5/index.html">حسابي</a>
         </nav>
+        <div class="search-box" width="20px">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="ابحث عن فرصة">
+        </div>
+        <div class="nav-actions">
 
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="ابحث عن وظيفة أو مهارة..."
-        >
+            <button class="nav-icon notification-icon" id="notificationBtn">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
 
-       
+            <a href="../seriesS5/index.html" class="nav-icon account-icon">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+
+        </div>
+
+
+
+
 
     </header>
 
+    <!-- المحتوى -->
+    <main class="container">
 
-    <main class="main-container">
+        <div class="page-title">
+            <span id="count">فرص نشطة</span>
+            <h1>أبرز الوظائف المتاحة</h1>
 
-        <!-- Page Heading -->
-        <section class="page-heading">
+        </div>
 
-            <div>
-                <h1>فرصتك المناسبة، بتوافق أذكى</h1>
+        <div class="layout">
 
-                <p>
-                    فرص مميزة تناسب مهاراتك، مع ترشيحات ذكية وتفاصيل واضحة.
-                </p>
-            </div>
+            <!-- السايدبار -->
+            <aside class="sidebar">
+                <h2><i class="fa-solid fa-sliders"></i> تصفية النتائج</h2>
 
-            <span class="saved-count">5 وظائف محفوظة</span>
-
-        </section>
-
-
-        <!-- Search -->
-        <section class="search-bar">
-
-            <input
-                type="search"
-                id="jobSearch"
-                placeholder="المسمى الوظيفي أو المهارة أو اسم الشركة"
-            >
-
-            <button id="searchBtn">ابحث عن وظيفة</button>
-
-        </section>
-
-
-        <!-- Jobs Layout -->
-        <section class="jobs-layout">
-
-            <!-- Jobs Content -->
-            <div class="jobs-content">
-
-                <div class="jobs-grid" id="jobsGrid">
-
-                    <!-- Job 1 -->
-                    <article class="job-card"
-                        data-title="مطور واجهات أمامية"
-                        data-company="Paymob"
-                        data-location="المعادي القاهرة"
-                        data-type="hybrid"
-                        data-skills="React TypeScript">
-
-                        <div class="job-top">
-
-                            <strong class="company-name">Paymob</strong>
-
-                            <span class="match">95% توافق</span>
-
-                        </div>
-
-                        <h3>مطور واجهات أمامية</h3>
-
-                        <p class="job-location">
-                            المعادي، القاهرة • هجين • دوام كامل
-                        </p>
-
-                        <strong class="salary">15K–20K EGP / شهريًا</strong>
-
-                        <div class="tags">
-                            <span>React</span>
-                            <span>TypeScript</span>
-                        </div>
-
-                        <button class="details-btn">التفاصيل والتقديم</button>
-
-                    </article>
-
-
-                    <!-- Job 2 -->
-                    <article class="job-card"
-                        data-title="مطور React مبتدئ"
-                        data-company="Swvl"
-                        data-location="القرية الذكية الجيزة"
-                        data-type="hybrid"
-                        data-skills="React REST API">
-
-                        <div class="job-top">
-
-                            <strong class="company-name">Swvl</strong>
-
-                            <span class="match">89% توافق</span>
-
-                        </div>
-
-                        <h3>مطور React مبتدئ</h3>
-
-                        <p class="job-location">
-                            القرية الذكية، الجيزة • هجين • دوام كامل
-                        </p>
-
-                        <strong class="salary">12K–18K EGP / شهريًا</strong>
-
-                        <div class="tags">
-                            <span>React</span>
-                            <span>REST API</span>
-                        </div>
-
-                        <button class="details-btn">التفاصيل والتقديم</button>
-
-                    </article>
-
-
-                    <!-- Job 3 -->
-                    <article class="job-card"
-                        data-title="مطور برمجيات"
-                        data-company="VOIS"
-                        data-location="القاهرة الجيزة"
-                        data-type="hybrid"
-                        data-skills="JavaScript Git">
-
-                        <div class="job-top">
-
-                            <strong class="company-name">VOIS</strong>
-
-                            <span class="match">84% توافق</span>
-
-                        </div>
-
-                        <h3>مطور برمجيات</h3>
-
-                        <p class="job-location">
-                            القاهرة، الجيزة • هجين • دوام كامل
-                        </p>
-
-                        <strong class="salary">18K–22K EGP / شهريًا</strong>
-
-                        <div class="tags">
-                            <span>JavaScript</span>
-                            <span>Git</span>
-                        </div>
-
-                        <button class="details-btn">التفاصيل والتقديم</button>
-
-                    </article>
-
-
-                    <!-- Job 4 -->
-                    <article class="job-card"
-                        data-title="متدرب تطوير الويب"
-                        data-company="DigiTech"
-                        data-location="القاهرة"
-                        data-type="onsite"
-                        data-skills="Next.js Tailwind">
-
-                        <div class="job-top">
-
-                            <strong class="company-name">DigiTech</strong>
-
-                            <span class="match">82% توافق</span>
-
-                        </div>
-
-                        <h3>متدرب تطوير الويب</h3>
-
-                        <p class="job-location">
-                            القاهرة، الجيزة • دوام كامل
-                        </p>
-
-                        <strong class="salary">12K–15K EGP / شهريًا</strong>
-
-                        <div class="tags">
-                            <span>Next.js</span>
-                            <span>Tailwind</span>
-                        </div>
-
-                        <button class="details-btn">التفاصيل والتقديم</button>
-
-                    </article>
-
+                <div class="sidebar-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search" placeholder="ابحث عن وظيفة، مهارة، أو شركة...">
                 </div>
 
+                <h3>الوظيفة</h3>
+                <label class="box-label"><input type="checkbox" class="role" value="مطور واجهات أمامية"> مطور واجهات
+                    أمامية</label>
+                <label class="box-label"><input type="checkbox" class="role" value="أخصائي تحليل بيانات مبتدئ"> أخصائي
+                    تحليل بيانات مبتدئ</label>
+                <label class="box-label"><input type="checkbox" class="role" value="مصمم واجهات وتجربة مستخدم"> مصمم
+                    واجهات وتجربة مستخدم</label>
+                <label class="box-label"><input type="checkbox" class="role" value="تدريب مهندس ذكاء اصطناعي"> تدريب
+                    مهندس ذكاء اصطناعي</label>
 
-                <p id="noResults" class="no-results">
-                    لا توجد وظائف مطابقة لبحثك أو للفلاتر المحددة.
-                </p>
-
-
-                <!-- Learning Banner -->
-                <section class="learning-banner">
-
-                    <p>
-                        نصيحة لك: أضف مشروع Next.js لملفك لرفع توافقك مع 6 فرص إضافية.
-                    </p>
-
-                    <a href="#">استكشف مسار التعلم ←</a>
-
-                </section>
-
-            </div>
-
-
-            <!-- Filters Sidebar -->
-            <aside class="filters-card">
-
-                <h2>تصفية النتائج</h2>
-
-
-                <div class="filter-group">
-
-                    <h3>الموقع</h3>
-
-                    <label>
-                        <input type="checkbox" class="location-filter" value="القاهرة">
-                        القاهرة
-                    </label>
-
-                    <label>
-                        <input type="checkbox" class="location-filter" value="الجيزة">
-                        الجيزة
-                    </label>
-
-                    <label>
-                        <input type="checkbox" class="location-filter" value="الإسكندرية">
-                        الإسكندرية
-                    </label>
-
-                </div>
-
-
-                <div class="filter-group">
-
-                    <h3>نظام العمل</h3>
-
-                    <label>
-                        <input type="checkbox" class="type-filter" value="onsite">
-                        من مقر العمل
-                    </label>
-
-                    <label>
-                        <input type="checkbox" class="type-filter" value="hybrid">
-                        هجين
-                    </label>
-
-                    <label>
-                        <input type="checkbox" class="type-filter" value="remote">
-                        عن بُعد
-                    </label>
-
-                </div>
-
-
-                <div class="filter-group">
-
-                    <h3>الراتب الشهري المتوقع</h3>
-
-                    <select id="salaryFilter">
-                        <option value="all">كل الرواتب</option>
-                        <option value="12">12K–15K EGP</option>
-                        <option value="15">15K–20K EGP</option>
-                        <option value="18">18K–22K EGP</option>
-                    </select>
-
-                </div>
-
-
-                <div class="filter-group match-filter">
-
-                    <h3>التوافق بالذكاء الاصطناعي</h3>
-
-                    <span>85% تطابق أو أكثر</span>
-
-                    <input
-                        type="checkbox"
-                        id="highMatch"
-                        class="high-match"
-                    >
-
-                </div>
-
-
-                <button class="reset-btn" id="resetBtn">
-                    إعادة ضبط الفلاتر
-                </button>
-
+                <h3>الموقع</h3>
+                <label class="plain-label"><input type="checkbox" class="location" value="القاهرة"> القاهرة</label>
+                <label class="plain-label"><input type="checkbox" class="location" value="الجيزة"> الجيزة</label>
+                <label class="plain-label"><input type="checkbox" class="location" value="عن بعد"> عن بعد</label>
+                <label class="plain-label"><input type="checkbox" class="location" value="الإسكندرية">
+                    الإسكندرية</label>
             </aside>
 
-        </section>
+            <!-- الجزء الأيسر -->
+            <section class="content">
 
+                <div class="banner">
+
+                    <div>
+                        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> توفيق ذكي مخصص</h2>
+                        <p>وجّهنا الخوارزمية لفرص تناسب خلفيتك التقنية
+                            بدقة</p>
+                    </div>
+                    <span class="banner-badge">+85%</span>
+                </div>
+
+                <div class="jobs">
+
+                    <!-- كارت 1 -->
+                    <div class="job" data-title="أخصائي تحليل بيانات مبتدئ" data-location="القاهرة">
+                        <div class="job-top">
+                            <div class="job-logo">VO</div>
+                            <div>
+                                <h3>أخصائي تحليل بيانات مبتدئ</h3>
+                                <p class="company">Vodafone · القاهرة</p>
+                            </div>
+                        </div>
+                        <div class="match">
+                            <div class="circle">88%</div>
+                            <span>توافق ممتاز</span>
+                        </div>
+                        <p class="info">دوام كامل · هجين · المستوى: مبتدئ</p>
+                        <div class="tags">
+                            <span>Power BI</span>
+                            <span>Python</span>
+                            <span>SQL</span>
+                        </div>
+                        <div class="job-bottom">
+                            <button class="apply-btn">عرض التفاصيل والتقديم <i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                            <button class="save-btn"><i class="fa-regular fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- كارت 2 -->
+                    <div class="job" data-title="مطور واجهات أمامية" data-location="القاهرة">
+                        <div class="job-top">
+                            <div class="job-logo">PM</div>
+                            <div>
+                                <h3>مطور واجهات أمامية</h3>
+                                <p class="company">Paymob · القاهرة</p>
+                            </div>
+                        </div>
+                        <div class="match">
+                            <div class="circle">94%</div>
+                            <span>توافق ممتاز</span>
+                        </div>
+                        <p class="info">دوام كامل · هجين · المستوى: متوسط</p>
+                        <div class="tags">
+                            <span>TypeScript</span>
+                            <span>Tailwind CSS</span>
+                            <span>React.js</span>
+                        </div>
+                        <div class="job-bottom">
+                            <button class="apply-btn">عرض التفاصيل والتقديم <i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                            <button class="save-btn"><i class="fa-regular fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- كارت 3 -->
+                    <div class="job" data-title="تدريب مهندس ذكاء اصطناعي" data-location="الإسكندرية">
+                        <div class="job-top">
+                            <div class="job-logo">SV</div>
+                            <div>
+                                <h3>تدريب مهندس ذكاء اصطناعي</h3>
+                                <p class="company">S-Vision Labs · الإسكندرية</p>
+                            </div>
+                        </div>
+                        <div class="match">
+                            <div class="circle">82%</div>
+                            <span>توافق جيد</span>
+                        </div>
+                        <p class="info">تدريب صيفي مدفوع · 3 أشهر</p>
+                        <div class="tags">
+                            <span>Problem Solving</span>
+                            <span>PyTorch</span>
+                            <span>Python</span>
+                        </div>
+                        <div class="job-bottom">
+                            <button class="apply-btn">عرض التفاصيل والتقديم <i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                            <button class="save-btn"><i class="fa-regular fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- كارت 4 -->
+                    <div class="job" data-title="مصمم واجهات وتجربة مستخدم" data-location="عن بعد">
+                        <div class="job-top">
+                            <div class="job-logo">SW</div>
+                            <div>
+                                <h3>مصمم واجهات وتجربة مستخدم</h3>
+                                <p class="company">Swvl · مصر · عن بعد</p>
+                            </div>
+                        </div>
+                        <div class="match">
+                            <div class="circle">91%</div>
+                            <span>توافق ممتاز</span>
+                        </div>
+                        <p class="info">عن بعد بالكامل · مرونة دوام</p>
+                        <div class="tags">
+                            <span>Prototyping</span>
+                            <span>Design Systems</span>
+                            <span>Figma</span>
+                        </div>
+                        <div class="job-bottom">
+                            <button class="apply-btn">عرض التفاصيل والتقديم <i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                            <button class="save-btn"><i class="fa-regular fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="empty" class="empty">لا توجد وظائف مطابقة</p>
+            </section>
+
+        </div>
     </main>
 
-
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
-
-
     <script src="script.js"></script>
-
 </body>
+
 </html>

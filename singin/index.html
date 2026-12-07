@@ -20,15 +20,7 @@
             HirePath<span>.</span>
         </a>
 
-        <nav class="nav-links">
-
-            <a href="#" class="active">إدارة رحلتك</a>
-
-            <a href="#">الطلاب والخريجين</a>
-
-            <a href="#">الشركات</a>
-
-        </nav>
+        
 
         <a href="#" class="help-link">
             تحتاج مساعدة؟
@@ -37,246 +29,132 @@
     </header>
 
 
-    <!-- Main Content -->
+    <main class="page">
 
-    <main class="main-container">
+    <!-- كارت تسجيل الدخول -->
+        <section class="login-card">
 
+      <h1>تسجيل الدخول</h1>
+      <p class="login-sub">مرحباً بعودتك! تابع رحلتك المهنية مع HirePath.</p>
 
+      <div class="tabs">
+        <button type="button" class="tab active" data-type="student">طالب / خريج</button>
+        <button type="button" class="tab" data-type="company">شركة / جهة عمل</button>
+      </div>
 
-        <!-- Login Section -->
+      <!-- ========== فورم الطالب ========== -->
+      <form id="studentForm" novalidate>
 
-        <section class="login-section">
-
-            <div class="login-header">
-
-                <h2>تسجيل الدخول</h2>
-
-                <p>واصل رحلتك المهنية مع HirePath</p>
-
-            </div>
-
-
-            <form id="loginForm">
-
-                <!-- Email -->
-
-                <div class="form-group">
-
-                    <label for="email">البريد الإلكتروني</label>
-
-                    <input type="email" id="email" placeholder="ahmed.ali@example.com" required>
-
-                </div>
-
-
-                <!-- Password -->
-
-                <div class="form-group">
-
-                    <label for="password">كلمة المرور</label>
-
-                    <div class="password-wrapper">
-
-                        <input type="password" id="password" placeholder="••••••••••" required>
-
-                        <button type="button" id="togglePassword" class="toggle-password"></button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Remember & Forgot -->
-
-                <div class="form-options">
-
-                    <label class="remember-me">
-
-                        <input type="checkbox" id="rememberMe">
-
-                        <span>تذكرني</span>
-
-                    </label>
-
-                    <a href="../forgetpassword/index.html">
-                        نسيت كلمة المرور؟
-                    </a>
-
-                </div>
-
-
-                <!-- Remember Box -->
-
-
-                <label class="remember-box">
-
-                    <span class="remember-text">
-
-                        <strong>الدخول برقم السجل التجاري للشركات</strong>
-
-                        <small>استخدم رقم السجل بدلًا من البريد الإلكتروني</small>
-
-                    </span>
-
-                    <span class="switch">
-
-                        <input type="checkbox" id="rememberLogin">
-
-                        <span class="slider"></span>
-
-                    </span>
-
-                </label>
-
-
-
-                <!-- Error -->
-
-                <p id="errorMessage" class="error-message"></p>
-
-
-                <!-- Login Button -->
-
-                <button type="submit" class="login-button">
-
-                    <span>تسجيل الدخول</span>
-
-                    <span class="arrow">←</span>
-
-                </button>
-
-
-                <!-- Divider -->
-
-                <div class="divider">
-                    <span>أو سجل الدخول باستخدام</span>
-                </div>
-
-
-                <!-- Social Buttons -->
-
-                <div class="social-buttons">
-
-                    <button type="button" class="social-button">
-
-                        <span class="linkedin-icon">in</span>
-
-                        LinkedIn
-
-                    </button>
-
-
-                    <button type="button" class="social-button">
-
-                        <span class="google-icon">G</span>
-
-                        Google
-
-                    </button>
-
-                </div>
-
-
-                <!-- Sign Up -->
-
-                <p class="signup-link">
-
-
-
-                    <a href="../option/index.html">
-                        ليس لديك حساب؟إنشاء حساب جديد
-                    </a>
-
-                </p>
-
-            </form>
-
-        </section>
-
-
-        <section class="welcome-section">
-
-            <div class="welcome-content">
-
-                <h1>
-                    فرصتك القادمة تبدأ من هنا
-                </h1>
-
-                <h3>
-                    اهلا بعودتك الي HirePath
-                </h3>
-
-                <p>
-                    من الجامعة إلى سوق العمل، أو من فريق صغير
-                     
-                      إلى نجاح أكبر. اجمع فرصك ومهاراتك في مكان واحد .
-                </p>
-
-
-                <ul class="features-list">
-
-                    <li>
-                        <span>١</span>
-                        مطابقة ذكية للفرص والمؤهلات
-                    </li>
-
-                    <li>
-                        <span>٢</span>
-                        طلبات متابعة منظمة
-                    </li>
-
-                    <li>
-                        <span>٣</span>
-                        متابعة كل خطوة في رحلتك المهنية
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Companies Box -->
-
-            <div class="companies-box">
-
-                <p>
-                    موثوق من أكثر من ٢٥٠ شريك في مصر
-
-                </p>
-
-                
-
-            </div>
-
-        </section>
-
-
-
-
-
-    </main>
-
-
-
-    <!-- Footer -->
-
-    <footer class="footer">
-
-        <div class="footer-links">
-
-            <a href="#">الخصوصية</a>
-
-            <span>•</span>
-
-            <a href="#">الشروط والأحكام</a>
-
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" placeholder="name@example.com" autocomplete="email" required>
         </div>
 
-        <p>
-            جميع الحقوق محفوظة — HirePath © ٢٠٢٦
-        </p>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="password-box">
+            <input type="password" id="password" placeholder="••••••••••" autocomplete="current-password" required>
+          </div>
+        </div>
 
-    </footer>
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox" id="remember" checked>
+            <span>تذكرني</span>
+          </label>
+          <a href="../forgetpassword/index.html" class="forgot">هل نسيت كلمة المرور؟</a>
+        </div>
+
+        <p class="form-message" id="studentMessage"></p>
+
+        <button type="submit" class="login-btn">تسجيل الدخول</button>
+
+      </form>
+
+      <!-- ========== فورم الشركة ========== -->
+      <form id="companyForm" novalidate hidden>
+
+        <div class="field">
+          <label for="companyRegister">رقم السجل التجاري <span class="req">*</span></label>
+          <div class="input-icon">
+            <input type="text" id="companyRegister" placeholder="مثال: 1010XXXXXX" inputmode="numeric" required>
+            <i class="fa-regular fa-id-card"></i>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="companyEmail">البريد الإلكتروني الرسمي</label>
+          <div class="input-icon">
+            <input type="email" id="companyEmail" placeholder="name@company.com" autocomplete="email" required>
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="companyPassword">كلمة المرور</label>
+          <div class="input-icon">
+            <input type="password" id="companyPassword" placeholder="••••••••••" autocomplete="current-password" required>
+            <i class="fa-solid fa-lock"></i>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox" id="companyRemember" checked>
+            <span>تذكرني</span>
+          </label>
+          <a href="../forgetpassword/index.html" class="forgot">هل نسيت كلمة المرور؟</a>
+        </div>
+
+        <p class="form-message" id="companyMessage"></p>
+
+        <button type="submit" class="login-btn">
+          تسجيل الدخول <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+      </form>
+
+      <!-- أو / Google / LinkedIn (للطالب بس) -->
+      <div id="socialBox">
+        <div class="divider"><span>أو</span></div>
+
+        <div class="social">
+          <button type="button" class="social-btn">Google</button>
+          <button type="button" class="social-btn">LinkedIn</button>
+        </div>
+      </div>
+
+      <div class="register-row">
+        <span id="registerText">ليس لديك حساب؟</span>
+        <a href="../option/index.html" id="registerLink">إنشاء حساب جديد</a>
+      </div>
+
+    </section>
+
+    <!-- الجزء الأيسر -->
+    <aside class="welcome-panel">
+      <img src="../شعار H للتعليم والنمو.png" alt="HirePath" class="welcome-logo">
+
+      <h2 id="panelTitle">طالب أو خريج باحث عن عمل</h2>
+      <p id="panelText">استكشف آلاف الوظائف والتدريب، واكتشف قوة مهاراتك مع نظام المطابقة الذكية بالذكاء الاصطناعي.</p>
+
+      <ul class="features">
+        <li id="feature1">سيرة ذاتية ذكية</li>
+        <li id="feature2">تدريب ومقابلات AI</li>
+        <li id="feature3">مسارات مهنية مخصصة</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <p>بياناتك محمية ومشفّرة • لا نشارك معلوماتك مع أي طرف ثالث</p>
+    <div class="footer-links">
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">شروط الاستخدام</a>
+    </div>
+  </footer>
+
 
 
     <script src="script.js"></script>
